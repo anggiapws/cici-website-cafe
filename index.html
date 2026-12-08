@@ -1681,45 +1681,48 @@ const portfolioItems = [
   { name: "VERDÉ", type: "Cafe Website Concept", file: "verde.html" }
 ];
 
+    
+const portfolioGrid = document.getElementById("portfolioGrid");
 
-    const portfolioGrid = document.getElementById("portfolioGrid");
+portfolioItems.forEach((item) => {
+  const encodedFile = encodeURI("./" + item.file);
 
-    portfolioItems.forEach((item) => {
-      const encodedFile = encodeURI(item.file);
-      const message = encodeURIComponent(
-        `Hello CICI WEBSITE, I am interested in the ${item.name} website design. I would like to know more about getting this design.`
-      );
+  const message = encodeURIComponent(
+    `Hello CICI WEBSITE, I am interested in the ${item.name} design. Please share more information.`
+  );
 
-      const card = document.createElement("article");
-      card.className = "portfolio-card reveal";
+  const card = document.createElement("article");
+  card.className = "portfolio-card reveal";
 
-      card.innerHTML = `
-        <div class="preview-window">
-          <iframe
-            src="${encodedFile}"
-            title="${item.name} website preview"
-            loading="lazy">
-          </iframe>
-          <a class="preview-overlay"
-             href="${encodedFile}"
-             target="_blank"
-             aria-label="Open ${item.name} website"></a>
-        </div>
+  card.innerHTML = `
+    <div class="preview-window">
+      <iframe
+        src="${encodedFile}"
+        title="${item.name} website preview"
+        loading="lazy">
+      </iframe>
 
-        <div class="portfolio-info">
-          <small>${item.type}</small>
-          <h3>${item.name}</h3>
+      <a class="preview-overlay"
+         href="${encodedFile}"
+         target="_blank"
+         aria-label="Open ${item.name} website">
+      </a>
+    </div>
 
-          <div class="portfolio-actions">
-            <a href="${encodedFile}" target="_blank">VIEW WEBSITE ↗</a>
-            <a href="https://wa.me/6283806334428?text=${message}"
-               target="_blank">GET THIS DESIGN ↗</a>
-          </div>
-        </div>
-      `;
+    <div class="portfolio-info">
+      <small>${item.type}</small>
+      <h3>${item.name}</h3>
 
-      portfolioGrid.appendChild(card);
-    });
+      <div class="portfolio-actions">
+        <a href="${encodedFile}" target="_blank">VIEW WEBSITE ↗</a>
+        <a href="https://wa.me/6283806334428?text=${message}"
+           target="_blank">GET THIS DESIGN ↗</a>
+      </div>
+    </div>
+  `;
+
+  portfolioGrid.appendChild(card);
+});
 
 
     /* =========================================
