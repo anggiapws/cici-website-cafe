@@ -1,0 +1,2146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3eb">
+  <title>MÉLORA — Contemporary Café Culture</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================
+       01. GLOBAL SETTINGS
+    ===================================== */
+
+    :root {
+      --cream: #f7f3eb;
+      --white: #fffdf8;
+      --sand: #e9dfd0;
+      --dark: #382d26;
+      --brown: #766052;
+      --gold: #a98a68;
+      --line: rgba(56, 45, 38, 0.16);
+
+      --serif: "Playfair Display", serif;
+      --sans: "DM Sans", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    ::selection {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    /* =====================================
+       02. NAVIGATION
+       Top strip has been removed.
+    ===================================== */
+
+    .navbar {
+      min-height: 88px;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: var(--cream);
+      position: relative;
+      z-index: 20;
+    }
+
+    .nav-left,
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    .nav-right {
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 1px;
+      background: var(--dark);
+      bottom: -5px;
+      left: 0;
+      transition: width .3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .brand {
+      text-align: center;
+    }
+
+    .brand h1 {
+      font-family: var(--serif);
+      font-size: 31px;
+      font-weight: 400;
+      letter-spacing: 5px;
+    }
+
+    .brand span {
+      font-size: 8px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .cart-button {
+      border: 1px solid var(--dark);
+      background: transparent;
+      padding: 11px 17px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: .3s;
+    }
+
+    .cart-button:hover {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .cart-count {
+      margin-left: 5px;
+    }
+
+    .mobile-menu-button {
+      display: none;
+      background: transparent;
+      border: none;
+      font-size: 24px;
+    }
+
+    /* =====================================
+       03. HERO SECTION
+    ===================================== */
+
+    .hero {
+      padding: 55px 5% 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-topline {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--brown);
+      margin-bottom: 25px;
+    }
+
+    .hero-poster {
+      min-height: 610px;
+      position: relative;
+      background: var(--sand);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-photo {
+      position: absolute;
+      right: 9%;
+      top: 7%;
+      width: 48%;
+      height: 82%;
+      overflow: hidden;
+    }
+
+    .hero-photo img {
+      height: 100%;
+      transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .hero-poster:hover .hero-photo img {
+      transform: scale(1.04);
+    }
+
+    .hero-title {
+      position: absolute;
+      left: 6%;
+      top: 21%;
+      z-index: 2;
+    }
+
+    .hero-title .small {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 17px;
+    }
+
+    .hero-title h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(65px, 10vw, 145px);
+      line-height: .86;
+      letter-spacing: -6px;
+    }
+
+    .hero-title h2 em {
+      font-weight: 400;
+      color: var(--brown);
+    }
+
+    .hero-sticker {
+      position: absolute;
+      right: 7%;
+      bottom: 5%;
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.2;
+      transform: rotate(-12deg);
+      z-index: 3;
+    }
+
+    .hero-description {
+      position: absolute;
+      bottom: 9%;
+      left: 7%;
+      max-width: 220px;
+      font-size: 11px;
+      line-height: 1.9;
+      z-index: 3;
+    }
+
+    .hero-description a {
+      display: inline-block;
+      margin-top: 13px;
+      border-bottom: 1px solid var(--dark);
+      padding-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 9px;
+    }
+
+    .hero-number {
+      position: absolute;
+      top: 7%;
+      right: 4%;
+      font-family: var(--serif);
+      font-size: 14px;
+      z-index: 2;
+    }
+
+    /* =====================================
+       04. RUNNING TEXT
+    ===================================== */
+
+    .ticker {
+      background: var(--dark);
+      color: var(--white);
+      padding: 17px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 35px;
+      animation: ticker 28s linear infinite;
+    }
+
+    .ticker span {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-style: italic;
+    }
+
+    .ticker .dot {
+      color: #c7aa89;
+      font-style: normal;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* =====================================
+       05. INTRODUCTION
+    ===================================== */
+
+    .intro {
+      padding: 120px 10%;
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 10%;
+      align-items: center;
+    }
+
+    .section-label {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+    }
+
+    .intro-side {
+      font-family: var(--serif);
+      font-size: 36px;
+      line-height: 1.3;
+    }
+
+    .intro-main h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(37px, 5vw, 65px);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .intro-main h2 em {
+      color: var(--brown);
+    }
+
+    .intro-main p {
+      max-width: 480px;
+      font-size: 12px;
+      line-height: 2;
+      color: var(--brown);
+    }
+
+    /* =====================================
+       06. MENU SECTION
+    ===================================== */
+
+    .menu-section {
+      padding: 90px 5% 120px;
+      background: var(--white);
+    }
+
+    .menu-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 45px;
+    }
+
+    .menu-heading h2 {
+      font-family: var(--serif);
+      font-size: clamp(45px, 7vw, 85px);
+      font-weight: 400;
+      line-height: .95;
+    }
+
+    .menu-heading p {
+      max-width: 190px;
+      font-size: 10px;
+      line-height: 1.8;
+      color: var(--brown);
+    }
+
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 1fr .85fr;
+      gap: 9%;
+      align-items: start;
+    }
+
+    .menu-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: 10px 16px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .3s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .menu-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      gap: 15px;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      transition: padding .3s;
+    }
+
+    .menu-item:hover {
+      padding-left: 9px;
+    }
+
+    .menu-item[hidden] {
+      display: none;
+    }
+
+    .menu-index {
+      font-family: var(--serif);
+      font-size: 13px;
+      color: var(--gold);
+    }
+
+    .menu-item h3 {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 400;
+      margin-bottom: 5px;
+    }
+
+    .menu-item p {
+      font-size: 9px;
+      color: var(--brown);
+      letter-spacing: .5px;
+    }
+
+    .menu-price {
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .add-button {
+      display: block;
+      border: none;
+      background: transparent;
+      margin-top: 8px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .menu-feature {
+      position: sticky;
+      top: 30px;
+    }
+
+    .menu-feature img {
+      height: 490px;
+      object-fit: cover;
+    }
+
+    .feature-caption {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 13px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* =====================================
+       07. PHOTO STORY
+    ===================================== */
+
+    .story {
+      padding: 120px 5%;
+    }
+
+    .story-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 50px;
+    }
+
+    .story-header h2 {
+      font-family: var(--serif);
+      font-size: clamp(43px, 7vw, 83px);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .story-header p {
+      font-size: 10px;
+      line-height: 1.8;
+      color: var(--brown);
+      max-width: 190px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .75fr 1fr;
+      gap: 17px;
+      align-items: start;
+    }
+
+    .story-image {
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .story-image img {
+      transition: transform .8s ease;
+    }
+
+    .story-image:hover img {
+      transform: scale(1.06);
+    }
+
+    .story-image:nth-child(1) img {
+      height: 420px;
+    }
+
+    .story-image:nth-child(2) {
+      margin-top: 95px;
+    }
+
+    .story-image:nth-child(2) img {
+      height: 310px;
+    }
+
+    .story-image:nth-child(3) {
+      margin-top: 35px;
+    }
+
+    .story-image:nth-child(3) img {
+      height: 390px;
+    }
+
+    .image-caption {
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* =====================================
+       08. EXPERIENCE SECTION
+    ===================================== */
+
+    .experience {
+      padding: 0 5% 120px;
+    }
+
+    .experience-panel {
+      min-height: 480px;
+      background: var(--sand);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .experience-content {
+      padding: 65px;
+    }
+
+    .experience-content h2 {
+      font-family: var(--serif);
+      font-size: clamp(40px, 5vw, 66px);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 22px;
+    }
+
+    .experience-content p {
+      max-width: 350px;
+      font-size: 11px;
+      line-height: 2;
+      color: var(--brown);
+    }
+
+    .outline-link {
+      display: inline-block;
+      margin-top: 27px;
+      padding: 14px 22px;
+      border: 1px solid var(--dark);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 9px;
+      transition: .3s;
+    }
+
+    .outline-link:hover {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .experience-image {
+      height: 100%;
+      min-height: 480px;
+    }
+
+    .experience-image img {
+      height: 100%;
+    }
+
+    /* =====================================
+       09. VISIT SECTION
+    ===================================== */
+
+    .visit {
+      padding: 100px 8%;
+      background: var(--dark);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10%;
+    }
+
+    .visit h2 {
+      font-family: var(--serif);
+      font-size: clamp(47px, 7vw, 90px);
+      font-weight: 400;
+      line-height: .98;
+    }
+
+    .visit h2 em {
+      color: #c6a987;
+    }
+
+    .visit-info {
+      padding-top: 20px;
+    }
+
+    .visit-info p {
+      font-size: 11px;
+      line-height: 2;
+      color: #d4c8bc;
+      max-width: 350px;
+    }
+
+    .visit-details {
+      margin-top: 35px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .visit-details h3 {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #c6a987;
+      margin-bottom: 10px;
+    }
+
+    .visit-details p {
+      font-size: 10px;
+    }
+
+    .visit .outline-link {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .visit .outline-link:hover {
+      background: var(--white);
+      color: var(--dark);
+    }
+
+    /* =====================================
+       10. FOOTER
+    ===================================== */
+
+    footer {
+      padding: 55px 5% 25px;
+      background: var(--cream);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 47px;
+      letter-spacing: 5px;
+      font-weight: 400;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 22px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: var(--brown);
+      letter-spacing: .5px;
+    }
+
+    /* =====================================
+       11. CART DRAWER
+    ===================================== */
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 20, 17, .5);
+      z-index: 90;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(430px, 100%);
+      background: var(--white);
+      z-index: 100;
+      padding: 35px;
+      transform: translateX(100%);
+      transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.show {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-header h2 {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+    }
+
+    .close-cart {
+      border: none;
+      background: transparent;
+      font-size: 25px;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 0;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .cart-row small {
+      display: block;
+      margin-top: 5px;
+      color: var(--brown);
+    }
+
+    .cart-row button {
+      background: transparent;
+      border: none;
+      text-decoration: underline;
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .checkout-button {
+      width: 100%;
+      border: none;
+      background: var(--dark);
+      color: var(--white);
+      padding: 17px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 10px;
+    }
+
+    .checkout-button:hover {
+      background: var(--brown);
+    }
+
+    /* =====================================
+       12. IMAGE LIGHTBOX
+    ===================================== */
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(20, 16, 13, .94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+    }
+
+    .lightbox.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: 900px;
+      max-height: 85vh;
+      width: auto;
+      height: auto;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      border: none;
+      background: transparent;
+      color: white;
+      font-size: 35px;
+    }
+
+    /* =====================================
+       13. SCROLL ANIMATIONS
+    ===================================== */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================
+       14. RESPONSIVE TABLET
+    ===================================== */
+
+    @media (max-width: 900px) {
+
+      .nav-left {
+        display: none;
+      }
+
+      .mobile-menu-button {
+        display: block;
+      }
+
+      .nav-right .nav-link {
+        display: none;
+      }
+
+      .navbar.menu-open .nav-left {
+        display: flex;
+        position: absolute;
+        top: 88px;
+        left: 0;
+        right: 0;
+        background: var(--cream);
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-poster {
+        min-height: 540px;
+      }
+
+      .hero-photo {
+        right: 5%;
+        width: 60%;
+      }
+
+      .hero-title {
+        left: 4%;
+      }
+
+      .hero-title h2 {
+        font-size: 90px;
+      }
+
+      .intro {
+        padding: 90px 7%;
+        gap: 5%;
+      }
+
+      .menu-layout {
+        gap: 5%;
+      }
+
+      .menu-feature img {
+        height: 400px;
+      }
+
+      .experience-content {
+        padding: 35px;
+      }
+    }
+
+    /* =====================================
+       15. RESPONSIVE MOBILE
+    ===================================== */
+
+    @media (max-width: 600px) {
+
+      .navbar {
+        min-height: 75px;
+        padding: 0 5%;
+      }
+
+      .brand h1 {
+        font-size: 24px;
+      }
+
+      .brand span {
+        font-size: 7px;
+        letter-spacing: 2px;
+      }
+
+      .cart-button {
+        padding: 9px;
+        font-size: 8px;
+      }
+
+      .hero {
+        padding: 30px 4% 50px;
+      }
+
+      .hero-topline {
+        font-size: 7px;
+      }
+
+      .hero-poster {
+        min-height: 530px;
+        align-items: flex-start;
+      }
+
+      .hero-photo {
+        width: 78%;
+        height: 58%;
+        top: 27%;
+        right: 3%;
+      }
+
+      .hero-title {
+        top: 9%;
+        left: 6%;
+      }
+
+      .hero-title h2 {
+        font-size: clamp(65px, 18vw, 100px);
+        letter-spacing: -4px;
+      }
+
+      .hero-title .small {
+        font-size: 8px;
+      }
+
+      .hero-description {
+        bottom: 4%;
+        left: 6%;
+        font-size: 9px;
+        max-width: 180px;
+      }
+
+      .hero-sticker {
+        width: 80px;
+        height: 80px;
+        font-size: 12px;
+        right: 4%;
+        bottom: 5%;
+      }
+
+      .hero-number {
+        font-size: 10px;
+      }
+
+      .intro {
+        padding: 75px 7%;
+        display: block;
+      }
+
+      .intro-side {
+        font-size: 24px;
+        margin-bottom: 30px;
+      }
+
+      .intro-main h2 {
+        font-size: 42px;
+      }
+
+      .menu-section {
+        padding: 75px 5%;
+      }
+
+      .menu-heading {
+        display: block;
+      }
+
+      .menu-heading h2 {
+        margin-bottom: 20px;
+      }
+
+      .menu-layout {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 40px;
+      }
+
+      .menu-feature {
+        position: static;
+        width: 100%;
+      }
+
+      .menu-feature img {
+        height: 300px;
+      }
+
+      .menu-item h3 {
+        font-size: 18px;
+      }
+
+      .menu-item {
+        grid-template-columns: 25px 1fr auto;
+        gap: 9px;
+      }
+
+      .story {
+        padding: 80px 5%;
+      }
+
+      .story-header {
+        display: block;
+      }
+
+      .story-header h2 {
+        margin-bottom: 20px;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .story-image:nth-child(1) img {
+        height: 270px;
+      }
+
+      .story-image:nth-child(2) {
+        margin-top: 50px;
+      }
+
+      .story-image:nth-child(2) img {
+        height: 220px;
+      }
+
+      .story-image:nth-child(3) {
+        grid-column: 1 / -1;
+        margin: 10px 20px 0;
+      }
+
+      .story-image:nth-child(3) img {
+        height: 280px;
+      }
+
+      .experience {
+        padding: 0 5% 80px;
+      }
+
+      .experience-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-content {
+        padding: 40px 28px;
+      }
+
+      .experience-image {
+        min-height: 300px;
+        height: 300px;
+      }
+
+      .visit {
+        padding: 75px 7%;
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .visit-details {
+        gap: 20px;
+      }
+
+      footer {
+        padding: 45px 5% 20px;
+      }
+
+      .footer-top {
+        display: block;
+      }
+
+      .footer-logo {
+        font-size: 38px;
+        margin-bottom: 20px;
+      }
+
+      .footer-socials {
+        flex-wrap: wrap;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    /* =====================================
+       16. REDUCED MOTION
+    ===================================== */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================================
+       NAVIGATION
+       No dark top banner.
+  ===================================== -->
+
+  <header class="navbar" id="navbar">
+
+    <button
+      class="mobile-menu-button"
+      id="mobileMenuButton"
+      aria-label="Toggle navigation"
+      aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="nav-left">
+      <a href="#story" class="nav-link">Our Space</a>
+      <a href="#menu" class="nav-link">The Menu</a>
+      <a href="#experience" class="nav-link">The Feeling</a>
+    </nav>
+
+    <a href="#" class="brand">
+      <h1>MÉLORA</h1>
+      <span>Coffee · Patisserie</span>
+    </a>
+
+    <div class="nav-right">
+      <a href="#visit" class="nav-link">Find Us</a>
+
+      <button class="cart-button" id="openCart">
+        Your Bag <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- =====================================
+         HERO
+    ===================================== -->
+
+    <section class="hero">
+
+      <div class="hero-topline">
+        <span>A different kind of coffee break</span>
+        <span>01 — 06 / The Mélora Journal</span>
+      </div>
+
+      <div class="hero-poster">
+
+        <div class="hero-number">NO. 001 / 2026</div>
+
+        <div class="hero-title">
+          <p class="small">A little moment, beautifully made.</p>
+          <h2>Slow<br><em>down.</em></h2>
+        </div>
+
+        <div class="hero-photo">
+          <img
+            src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85"
+            alt="Freshly brewed coffee">
+        </div>
+
+        <p class="hero-description">
+          A thoughtful place for good coffee, beautiful pastries and the simple pleasure of doing nothing.
+          <br>
+          <a href="#menu">Explore the menu ↗</a>
+        </p>
+
+        <div class="hero-sticker">
+          Take<br>your<br>time.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================
+         TICKER
+    ===================================== -->
+
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>Good coffee, good company</span>
+        <span class="dot">✳</span>
+        <span>Made with intention</span>
+        <span class="dot">✳</span>
+        <span>A softer kind of everyday</span>
+        <span class="dot">✳</span>
+        <span>Good coffee, good company</span>
+        <span class="dot">✳</span>
+        <span>Made with intention</span>
+        <span class="dot">✳</span>
+        <span>A softer kind of everyday</span>
+        <span class="dot">✳</span>
+      </div>
+    </div>
+
+    <!-- =====================================
+         INTRODUCTION
+    ===================================== -->
+
+    <section class="intro reveal" id="story">
+
+      <div class="intro-side">
+        Not just another coffee shop.
+        <br>
+        A place to feel a little more present.
+      </div>
+
+      <div class="intro-main">
+
+        <div class="section-label">01 / The Mélora Philosophy</div>
+
+        <h2>
+          The beauty of<br>
+          <em>ordinary moments.</em>
+        </h2>
+
+        <p>
+          At Mélora, we believe the best moments are often the simplest.
+          The first sip of coffee in the morning, the warmth of a freshly
+          baked pastry, or a conversation that lasts a little longer than planned.
+          We bring these little things together in one thoughtful space.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+         MENU
+    ===================================== -->
+
+    <section class="menu-section" id="menu">
+
+      <div class="menu-heading reveal">
+
+        <div>
+          <div class="section-label">02 / Something Good</div>
+          <h2>On the<br>table.</h2>
+        </div>
+
+        <p>
+          Thoughtfully prepared, carefully selected,
+          and always made to be enjoyed.
+        </p>
+
+      </div>
+
+      <div class="menu-layout">
+
+        <div class="menu-content">
+
+          <div class="menu-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="coffee">Coffee</button>
+            <button class="filter-btn" data-filter="noncoffee">Non Coffee</button>
+            <button class="filter-btn" data-filter="food">Patisserie</button>
+          </div>
+
+          <div class="menu-list">
+
+            <article class="menu-item" data-category="coffee">
+              <span class="menu-index">01</span>
+              <div>
+                <h3>Velvet Latte</h3>
+                <p>Double espresso · Fresh milk</p>
+                <button class="add-button" data-name="Velvet Latte" data-price="32000">
+                  Add to bag +
+                </button>
+              </div>
+              <span class="menu-price">32K</span>
+            </article>
+
+            <article class="menu-item" data-category="coffee">
+              <span class="menu-index">02</span>
+              <div>
+                <h3>Honey Oat Latte</h3>
+                <p>Espresso · Oat milk · Honey</p>
+                <button class="add-button" data-name="Honey Oat Latte" data-price="38000">
+                  Add to bag +
+                </button>
+              </div>
+              <span class="menu-price">38K</span>
+            </article>
+
+            <article class="menu-item" data-category="coffee">
+              <span class="menu-index">03</span>
+              <div>
+                <h3>Caramel Cloud</h3>
+                <p>Espresso · Caramel · Cream</p>
+                <button class="add-button" data-name="Caramel Cloud" data-price="35000">
+                  Add to bag +
+                </button>
+              </div>
+              <span class="menu-price">35K</span>
+            </article>
+
+            <article class="menu-item" data-category="noncoffee">
+              <span class="menu-index">04</span>
+              <div>
+                <h3>Matcha Ceremony</h3>
+                <p>Japanese matcha · Fresh milk</p>
+                <button class="add-button" data-name="Matcha Ceremony" data-price="39000">
+                  Add to bag +
+                </button>
+              </div>
+              <span class="menu-price">39K</span>
+            </article>
+
+            <article class="menu-item" data-category="noncoffee">
+              <span class="menu-index">05</span>
+              <div>
+                <h3>Rose Vanilla Milk</h3>
+                <p>Vanilla · Rose · Fresh milk</p>
+                <button class="add-button" data-name="Rose Vanilla Milk" data-price="34000">
+                  Add to bag +
+                </button>
+              </div>
+              <span class="menu-price">34K</span>
+            </article>
+
+            <article class="menu-item" data-category="food">
+              <span class="menu-index">06</span>
+              <div>
+                <h3>Butter Croissant</h3>
+                <p>French butter · Flaky layers</p>
+                <button class="add-button" data-name="Butter Croissant" data-price="28000">
+                  Add to bag +
+                </button>
+              </div>
+              <span class="menu-price">28K</span>
+            </article>
+
+            <article class="menu-item" data-category="food">
+              <span class="menu-index">07</span>
+              <div>
+                <h3>Burnt Cheesecake</h3>
+                <p>Signature baked cheesecake</p>
+                <button class="add-button" data-name="Burnt Cheesecake" data-price="42000">
+                  Add to bag +
+                </button>
+              </div>
+              <span class="menu-price">42K</span>
+            </article>
+
+            <article class="menu-item" data-category="food">
+              <span class="menu-index">08</span>
+              <div>
+                <h3>Almond Danish</h3>
+                <p>Almond cream · Crisp pastry</p>
+                <button class="add-button" data-name="Almond Danish" data-price="30000">
+                  Add to bag +
+                </button>
+              </div>
+              <span class="menu-price">30K</span>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="menu-feature reveal">
+
+          <img
+            src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?auto=format&fit=crop&w=1000&q=85"
+            alt="Fresh pastries and coffee">
+
+          <div class="feature-caption">
+            <span>Fresh from our kitchen</span>
+            <span>08 / 08</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================
+         PHOTO STORY
+    ===================================== -->
+
+    <section class="story">
+
+      <div class="story-header reveal">
+
+        <div>
+          <div class="section-label">03 / A Visual Diary</div>
+          <h2>Little things,<br><em>lovely moments.</em></h2>
+        </div>
+
+        <p>
+          A glimpse into our everyday rituals.
+          Beautifully imperfect, just the way we like it.
+        </p>
+
+      </div>
+
+      <div class="story-grid">
+
+        <div class="story-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85"
+            alt="Coffee preparation"
+            class="lightbox-image">
+
+          <div class="image-caption">
+            <span>01 / The ritual</span>
+            <span>Morning</span>
+          </div>
+        </div>
+
+        <div class="story-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85"
+            alt="Coffee cup"
+            class="lightbox-image">
+
+          <div class="image-caption">
+            <span>02 / The pause</span>
+            <span>Afternoon</span>
+          </div>
+        </div>
+
+        <div class="story-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1000&q=85"
+            alt="Fresh bakery"
+            class="lightbox-image">
+
+          <div class="image-caption">
+            <span>03 / The sweetness</span>
+            <span>Everyday</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================
+         EXPERIENCE
+    ===================================== -->
+
+    <section class="experience" id="experience">
+
+      <div class="experience-panel reveal">
+
+        <div class="experience-content">
+
+          <div class="section-label">04 / Your Own Little Corner</div>
+
+          <h2>
+            Stay for<br>
+            one more cup.
+          </h2>
+
+          <p>
+            Whether you're catching up with a friend, working on something
+            meaningful, or simply enjoying your own company, there's always
+            a little room for you here.
+          </p>
+
+          <a href="#visit" class="outline-link">Come say hello ↗</a>
+
+        </div>
+
+        <div class="experience-image">
+          <img
+            src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85"
+            alt="Warm café interior">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================
+         VISIT
+    ===================================== -->
+
+    <section class="visit" id="visit">
+
+      <div class="visit-title reveal">
+
+        <div class="section-label">05 / Find Your Way Here</div>
+
+        <h2>
+          Your table<br>
+          <em>is waiting.</em>
+        </h2>
+
+      </div>
+
+      <div class="visit-info reveal">
+
+        <p>
+          Come as you are. Bring a book, bring a friend,
+          or bring absolutely nothing. We will have the coffee ready.
+        </p>
+
+        <div class="visit-details">
+
+          <div>
+            <h3>Find Us</h3>
+            <p>Jl. Your Street No. 01<br>Your City, Indonesia</p>
+          </div>
+
+          <div>
+            <h3>Opening Hours</h3>
+            <p>Monday – Sunday<br>08.00 AM – 10.00 PM</p>
+          </div>
+
+        </div>
+
+        <a
+          href="https://maps.google.com/"
+          target="_blank"
+          rel="noopener"
+          class="outline-link">
+          Get Directions ↗
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================
+       FOOTER
+  ===================================== -->
+
+  <footer>
+
+    <div class="footer-top">
+
+      <div class="footer-logo">MÉLORA.</div>
+
+      <div class="footer-socials">
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a>
+        <a href="#menu">Our Menu ↗</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 MÉLORA Café. All rights reserved.</span>
+      <span>Made with care, served with love.</span>
+    </div>
+
+  </footer>
+
+  <!-- =====================================
+       CART DRAWER
+  ===================================== -->
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer">
+
+    <div class="cart-header">
+      <h2>Your Bag</h2>
+      <button class="close-cart" id="closeCart" aria-label="Close cart">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p style="font-size:12px;color:#766052;">
+        Your bag is currently empty.
+      </p>
+    </div>
+
+    <div class="cart-footer">
+
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">Rp 0</strong>
+      </div>
+
+      <button class="checkout-button" id="checkoutButton">
+        Order via WhatsApp ↗
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- =====================================
+       IMAGE LIGHTBOX
+  ===================================== -->
+
+  <div class="lightbox" id="lightbox">
+
+    <button
+      class="lightbox-close"
+      id="closeLightbox"
+      aria-label="Close image">
+      ×
+    </button>
+
+    <img src="" alt="Gallery preview" id="lightboxImage">
+
+  </div>
+
+  <!-- =====================================
+       JAVASCRIPT
+  ===================================== -->
+
+  <script>
+
+    /* -------------------------------------
+       01. CONFIGURATION
+    ------------------------------------- */
+
+    // Ganti dengan nomor WhatsApp café.
+    // Gunakan kode negara tanpa tanda +.
+    const WHATSAPP_NUMBER = "6281234567890";
+
+
+    /* -------------------------------------
+       02. MOBILE NAVIGATION
+    ------------------------------------- */
+
+    const navbar = document.getElementById("navbar");
+    const mobileMenuButton =
+      document.getElementById("mobileMenuButton");
+
+    mobileMenuButton.addEventListener("click", () => {
+
+      const isOpen = navbar.classList.toggle("menu-open");
+
+      mobileMenuButton.textContent = isOpen ? "×" : "☰";
+      mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
+
+    });
+
+    document.querySelectorAll(".nav-left a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        navbar.classList.remove("menu-open");
+        mobileMenuButton.textContent = "☰";
+        mobileMenuButton.setAttribute("aria-expanded", "false");
+
+      });
+
+    });
+
+
+    /* -------------------------------------
+       03. MENU FILTER
+    ------------------------------------- */
+
+    const filterButtons =
+      document.querySelectorAll(".filter-btn");
+
+    const menuItems =
+      document.querySelectorAll(".menu-item");
+
+    filterButtons.forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        filterButtons.forEach(btn => {
+          btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        const category = button.dataset.filter;
+
+        menuItems.forEach(item => {
+
+          const matches =
+            category === "all" ||
+            item.dataset.category === category;
+
+          item.hidden = !matches;
+
+        });
+
+      });
+
+    });
+
+
+    /* -------------------------------------
+       04. SHOPPING CART
+    ------------------------------------- */
+
+    let cart = [];
+
+    const cartCount = document.getElementById("cartCount");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    const cartDrawer =
+      document.getElementById("cartDrawer");
+
+    const overlay =
+      document.getElementById("overlay");
+
+
+    function formatRupiah(number) {
+
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(number);
+
+    }
+
+
+    function updateCart() {
+
+      const totalQuantity = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+      );
+
+      const totalPrice = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+      );
+
+      cartCount.textContent = totalQuantity;
+      cartTotal.textContent = formatRupiah(totalPrice);
+
+      if (cart.length === 0) {
+
+        cartItems.innerHTML = `
+          <p style="font-size:12px;color:#766052;">
+            Your bag is currently empty.
+          </p>
+        `;
+
+        return;
+      }
+
+      cartItems.innerHTML = cart.map((item, index) => `
+
+        <div class="cart-row">
+
+          <div>
+            <strong>${item.name}</strong>
+
+            <small>
+              ${formatRupiah(item.price)} × ${item.quantity}
+            </small>
+
+            <button data-remove-index="${index}">
+              Remove
+            </button>
+          </div>
+
+          <strong>
+            ${formatRupiah(item.price * item.quantity)}
+          </strong>
+
+        </div>
+
+      `).join("");
+
+    }
+
+
+    function addToCart(name, price) {
+
+      const existingItem =
+        cart.find(item => item.name === name);
+
+      if (existingItem) {
+
+        existingItem.quantity += 1;
+
+      } else {
+
+        cart.push({
+          name: name,
+          price: price,
+          quantity: 1
+        });
+
+      }
+
+      updateCart();
+      openCartDrawer();
+
+    }
+
+
+    function removeItem(index) {
+
+      cart.splice(index, 1);
+      updateCart();
+
+    }
+
+
+    document.querySelectorAll(".add-button").forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        const name = button.dataset.name;
+        const price = Number(button.dataset.price);
+
+        addToCart(name, price);
+
+      });
+
+    });
+
+
+    cartItems.addEventListener("click", event => {
+
+      const removeButton =
+        event.target.closest("[data-remove-index]");
+
+      if (!removeButton) return;
+
+      removeItem(Number(removeButton.dataset.removeIndex));
+
+    });
+
+
+    /* -------------------------------------
+       05. CART OPEN AND CLOSE
+    ------------------------------------- */
+
+    function openCartDrawer() {
+
+      cartDrawer.classList.add("show");
+      overlay.classList.add("show");
+
+      document.body.classList.add("no-scroll");
+
+    }
+
+
+    function closeCartDrawer() {
+
+      cartDrawer.classList.remove("show");
+      overlay.classList.remove("show");
+
+      document.body.classList.remove("no-scroll");
+
+    }
+
+
+    document.getElementById("openCart")
+      .addEventListener("click", openCartDrawer);
+
+    document.getElementById("closeCart")
+      .addEventListener("click", closeCartDrawer);
+
+    overlay.addEventListener("click", closeCartDrawer);
+
+
+    /* -------------------------------------
+       06. WHATSAPP CHECKOUT
+    ------------------------------------- */
+
+    document.getElementById("checkoutButton")
+      .addEventListener("click", () => {
+
+        if (cart.length === 0) {
+
+          alert("Your bag is empty. Please add a menu item first.");
+          return;
+
+        }
+
+        const totalPrice = cart.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0
+        );
+
+        let message =
+          "Hello MÉLORA! I would like to place an order:\n\n";
+
+        cart.forEach(item => {
+
+          message +=
+            `• ${item.name} x${item.quantity} — ` +
+            `${formatRupiah(item.price * item.quantity)}\n`;
+
+        });
+
+        message += `\nTotal: ${formatRupiah(totalPrice)}`;
+        message += "\n\nPlease confirm my order. Thank you!";
+
+        if (!/^\d{8,15}$/.test(WHATSAPP_NUMBER)) {
+
+          alert(
+            "Please configure a valid WhatsApp number in the website code."
+          );
+
+          return;
+
+        }
+
+        const url =
+          `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+        window.open(url, "_blank", "noopener");
+
+      });
+
+
+    /* -------------------------------------
+       07. GALLERY LIGHTBOX
+    ------------------------------------- */
+
+    const lightbox =
+      document.getElementById("lightbox");
+
+    const lightboxImage =
+      document.getElementById("lightboxImage");
+
+
+    document.querySelectorAll(".lightbox-image").forEach(image => {
+
+      image.addEventListener("click", () => {
+
+        lightboxImage.src = image.src;
+        lightbox.classList.add("show");
+
+        document.body.classList.add("no-scroll");
+
+      });
+
+    });
+
+
+    function closeLightbox() {
+
+      lightbox.classList.remove("show");
+      document.body.classList.remove("no-scroll");
+
+    }
+
+
+    document.getElementById("closeLightbox")
+      .addEventListener("click", closeLightbox);
+
+
+    lightbox.addEventListener("click", event => {
+
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+
+    });
+
+
+    /* -------------------------------------
+       08. SCROLL REVEAL
+    ------------------------------------- */
+
+    const revealElements =
+      document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+
+      const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+
+          }
+
+        });
+
+      }, {
+        threshold: 0.12
+      });
+
+      revealElements.forEach(element => {
+        observer.observe(element);
+      });
+
+    } else {
+
+      revealElements.forEach(element => {
+        element.classList.add("visible");
+      });
+
+    }
+
+
+    /* -------------------------------------
+       09. ESCAPE KEY
+    ------------------------------------- */
+
+    document.addEventListener("keydown", event => {
+
+      if (event.key === "Escape") {
+
+        closeCartDrawer();
+        closeLightbox();
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

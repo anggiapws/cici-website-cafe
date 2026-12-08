@@ -1,0 +1,1508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100c09">
+<title>NOIRÉ | The Art of Fine Coffee</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:#080807;
+  --dark:#100c09;
+  --brown:#241812;
+  --brown2:#332318;
+  --gold:#b99a6a;
+  --gold2:#d8bb8a;
+  --cream:#e8dfd1;
+  --muted:#a99b8b;
+  --white:#f8f3eb;
+  --line:rgba(185,154,106,.24);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+::selection{background:var(--gold);color:var(--black)}
+
+/* Announcement */
+
+.announcement{
+  background:var(--gold);
+  color:#17100b;
+  text-align:center;
+  padding:10px 15px;
+  font-size:9px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+/* Navigation */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(8,8,7,.94);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{
+  max-width:1400px;
+  height:83px;
+  margin:auto;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;
+  font-weight:600;
+  letter-spacing:5px;
+}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:35px}
+.nav-links a{
+  color:#c5b9aa;
+  font-size:10px;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+.nav-links a:hover{color:var(--gold2)}
+.nav-actions{display:flex;align-items:center;gap:18px}
+.nav-btn{
+  background:var(--gold);
+  color:#17100b;
+  border:1px solid var(--gold);
+  padding:14px 20px;
+  font-size:9px;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+.nav-btn:hover{background:transparent;color:var(--gold2)}
+.bag-trigger{
+  border:0;background:transparent;color:var(--cream);
+  font-size:10px;letter-spacing:1.5px;
+}
+.bag-trigger span{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:21px;height:21px;
+  background:var(--gold);color:var(--black);
+  border-radius:50%;margin-left:5px;
+}
+.menu-toggle{
+  display:none;background:none;border:0;
+  color:var(--cream);font-size:26px;
+}
+
+/* Buttons */
+
+.gold-button{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:25px;
+  background:var(--gold);
+  border:1px solid var(--gold);
+  color:#17100b;
+  padding:17px 28px;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.35s;
+}
+.gold-button:hover{
+  background:transparent;
+  color:var(--gold2);
+  transform:translateY(-3px);
+}
+.outline-button{
+  display:inline-block;
+  border:1px solid var(--gold);
+  color:var(--gold2);
+  padding:15px 25px;
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+.outline-button:hover{background:var(--gold);color:var(--black)}
+
+/* Hero */
+
+.hero{
+  min-height:690px;
+  display:grid;
+  grid-template-columns:48% 52%;
+  align-items:center;
+  padding:75px 7%;
+  background:
+    radial-gradient(ellipse at 15% 45%,#39271a 0%,#1c140e 38%,#080807 78%);
+  overflow:hidden;
+}
+.hero-content{position:relative;z-index:2;animation:rise 1s ease both}
+.eyebrow{
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  margin-bottom:24px;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
+  font-size:clamp(65px,7.5vw,108px);
+  line-height:.91;
+  letter-spacing:-2px;
+  margin-bottom:30px;
+}
+.hero h1 em{color:var(--gold2);font-weight:400}
+.hero-description{
+  max-width:420px;
+  color:#b7aa9b;
+  font-size:12px;
+  line-height:2.1;
+  margin-bottom:35px;
+}
+.hero-image{
+  height:530px;
+  position:relative;
+  animation:appear 1.4s ease both;
+}
+.hero-image img{height:100%;filter:brightness(.78)}
+.hero-image:after{
+  content:"";
+  position:absolute;
+  inset:15px -15px -15px 15px;
+  border:1px solid var(--gold);
+  pointer-events:none;
+}
+.hero-label{
+  position:absolute;
+  bottom:28px;
+  left:-45px;
+  z-index:2;
+  padding:22px 28px;
+  background:var(--cream);
+  color:var(--dark);
+}
+.hero-label small{
+  display:block;font-size:8px;
+  letter-spacing:3px;color:#86704e;margin-bottom:8px;
+}
+.hero-label strong{
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;font-weight:500;
+}
+
+/* Intro strip */
+
+.intro-strip{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:45px;
+  flex-wrap:wrap;
+  padding:26px;
+  background:#17110d;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.intro-strip span{
+  color:#c1ad93;font-size:9px;
+  letter-spacing:2.5px;text-transform:uppercase;
+}
+.intro-strip i{color:var(--gold);font-style:normal}
+
+/* Common sections */
+
+section{padding:105px 7%}
+.section-heading{text-align:center;margin-bottom:55px}
+.section-heading .eyebrow{margin-bottom:15px}
+.section-heading h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(42px,5.5vw,68px);
+  font-weight:400;
+}
+.section-heading p{
+  color:var(--muted);font-size:12px;
+  line-height:1.9;margin-top:12px;
+}
+
+/* About */
+
+.about{
+  background:var(--cream);
+  color:var(--dark);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:85px;
+  align-items:center;
+}
+.about-image{height:530px;position:relative}
+.about-image img{height:100%}
+.about-image:after{
+  content:"";
+  position:absolute;
+  inset:13px -13px -13px 13px;
+  border:1px solid #a78a61;
+  pointer-events:none;
+}
+.about-content .eyebrow{color:#8e7049}
+.about-content h2{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
+  font-size:clamp(45px,5vw,70px);
+  line-height:1;
+  margin-bottom:25px;
+}
+.about-content h2 em{color:#98774d}
+.about-content p{
+  color:#776c60;font-size:12px;
+  line-height:2.2;margin-bottom:17px;
+}
+.text-link{
+  display:inline-block;
+  margin-top:12px;
+  padding-bottom:8px;
+  color:#856541;
+  border-bottom:1px solid #856541;
+  font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+/* Menu */
+
+.menu-section{background:var(--black)}
+.menu-tools{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap;
+  margin-bottom:38px;
+}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filter-btn{
+  background:transparent;border:1px solid #544331;
+  color:#bdb0a0;padding:12px 18px;
+  font-size:9px;letter-spacing:1.4px;
+  transition:.3s;
+}
+.filter-btn.active,.filter-btn:hover{
+  background:var(--gold);color:var(--black);border-color:var(--gold);
+}
+.search-box{
+  background:#15110e;border:1px solid var(--line);
+  padding:12px 15px;color:var(--white);
+  width:220px;outline:none;font-size:11px;
+}
+.search-box:focus{border-color:var(--gold)}
+.menu-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:32px 23px;max-width:1300px;margin:auto;
+}
+.menu-card{
+  background:#15110e;
+  border:1px solid rgba(185,154,106,.13);
+  transition:transform .4s,border-color .4s;
+  overflow:hidden;
+}
+.menu-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--gold);
+}
+.menu-img{height:275px;overflow:hidden;position:relative;cursor:pointer}
+.menu-img img{height:100%;transition:transform .8s}
+.menu-card:hover .menu-img img{transform:scale(1.07)}
+.product-tag{
+  position:absolute;top:15px;left:15px;
+  padding:8px 11px;background:var(--cream);
+  color:#34251a;font-size:8px;
+  letter-spacing:1.4px;text-transform:uppercase;
+}
+.quick-view{
+  position:absolute;bottom:15px;left:50%;
+  transform:translate(-50%,15px);
+  background:var(--cream);color:var(--dark);
+  border:0;padding:12px 17px;
+  font-size:8px;letter-spacing:2px;
+  opacity:0;transition:.35s;white-space:nowrap;
+}
+.menu-card:hover .quick-view{opacity:1;transform:translate(-50%,0)}
+.menu-info{padding:22px}
+.menu-info small{
+  color:var(--gold);font-size:8px;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.menu-info h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:27px;font-weight:500;margin:9px 0;
+}
+.menu-info p{color:#a99b8b;font-size:10px;line-height:1.8;min-height:36px}
+.menu-bottom{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-top:19px;
+}
+.menu-price{color:var(--gold2);font-size:14px;font-weight:600}
+.add-btn{
+  width:35px;height:35px;background:transparent;
+  border:1px solid var(--gold);color:var(--gold2);
+  font-size:20px;transition:.3s;
+}
+.add-btn:hover{background:var(--gold);color:var(--black)}
+.no-results{
+  display:none;grid-column:1/-1;
+  text-align:center;color:var(--muted);padding:50px;
+}
+
+/* Experience */
+
+.experience{
+  background:linear-gradient(120deg,#291c13,#120e0a);
+  text-align:center;
+}
+.experience h2{
+  max-width:850px;margin:auto;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,6vw,78px);
+  line-height:1.05;font-weight:400;
+}
+.experience h2 em{color:var(--gold2)}
+.experience p{
+  max-width:540px;margin:25px auto 32px;
+  color:#b5a594;font-size:12px;line-height:2;
+}
+
+/* Gallery */
+
+.gallery{background:var(--cream);color:var(--dark)}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr 1fr;
+  grid-template-rows:250px 250px;
+  gap:14px;
+}
+.gallery-item{overflow:hidden;cursor:pointer;position:relative}
+.gallery-item:first-child{grid-row:span 2}
+.gallery-item img{height:100%;transition:transform .7s}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-item:after{
+  content:"NOIRÉ EXPERIENCE";
+  position:absolute;bottom:15px;left:15px;
+  font-size:8px;letter-spacing:2px;color:white;
+  text-shadow:0 2px 8px #000;
+}
+
+/* Reservation */
+
+.reservation{
+  background:
+    linear-gradient(rgba(8,8,7,.84),rgba(8,8,7,.91)),
+    url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1800&q=85') center/cover fixed;
+  text-align:center;
+}
+.reservation-form{
+  max-width:760px;margin:40px auto 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:15px;
+}
+.reservation-form input,.reservation-form select,.reservation-form textarea{
+  width:100%;padding:17px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(185,154,106,.4);
+  color:var(--white);outline:none;font-size:11px;
+}
+.reservation-form input:focus,.reservation-form select:focus{
+  border-color:var(--gold);
+}
+.reservation-form select option{background:var(--dark)}
+.reservation-form button{grid-column:1/-1;justify-self:center;margin-top:10px}
+.form-message{display:none;color:var(--gold2);font-size:12px;margin-top:18px}
+
+/* Newsletter */
+
+.newsletter{
+  background:#21170f;text-align:center;
+  border-top:1px solid var(--line);
+}
+.newsletter h2{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;font-size:48px;
+}
+.newsletter p{color:var(--muted);font-size:11px;margin:12px 0 25px}
+.newsletter-form{
+  display:flex;max-width:480px;margin:auto;
+}
+.newsletter-form input{
+  flex:1;min-width:0;background:#100c09;
+  border:1px solid var(--gold);padding:15px;
+  color:white;outline:none;font-size:11px;
+}
+.newsletter-form button{
+  background:var(--gold);color:var(--black);
+  border:1px solid var(--gold);padding:0 20px;
+  font-size:9px;letter-spacing:1px;
+}
+
+/* Footer */
+
+footer{
+  background:#050504;padding:75px 7% 25px;
+  border-top:1px solid var(--line);
+}
+.footer-main{
+  max-width:1300px;margin:auto;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;
+}
+.footer-brand p{
+  color:#948779;font-size:11px;
+  line-height:2;margin-top:18px;max-width:270px;
+}
+.footer-column h4{
+  color:var(--gold2);font-size:9px;
+  letter-spacing:2px;margin-bottom:23px;
+}
+.footer-column a,.footer-column p{
+  display:block;color:#a99b8b;
+  font-size:10px;margin-bottom:15px;transition:.3s;
+}
+.footer-column a:hover{color:var(--gold)}
+.footer-bottom{
+  max-width:1300px;margin:60px auto 0;
+  padding-top:23px;border-top:1px solid #29221b;
+  display:flex;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;
+  color:#82776b;font-size:9px;letter-spacing:1.2px;
+}
+.footer-bottom span{color:var(--gold)}
+
+/* Cart */
+
+.cart-overlay{
+  position:fixed;inset:0;z-index:1400;
+  background:rgba(0,0,0,.72);
+  backdrop-filter:blur(4px);
+  opacity:0;visibility:hidden;transition:.35s;
+}
+.cart-overlay.active{opacity:1;visibility:visible}
+.cart-drawer{
+  position:fixed;top:0;right:0;bottom:0;
+  width:min(440px,100%);z-index:1500;
+  background:#17110e;border-left:1px solid var(--gold);
+  padding:28px;display:flex;flex-direction:column;
+  transform:translateX(105%);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.cart-drawer.active{transform:translateX(0)}
+.cart-header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding-bottom:22px;
+  border-bottom:1px solid var(--line);
+}
+.cart-header h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;font-weight:400;
+}
+.cart-header button{
+  background:none;border:0;color:var(--gold);
+  font-size:30px;
+}
+.cart-items{flex:1;overflow:auto;padding:20px 0}
+.empty-cart{
+  text-align:center;color:var(--muted);
+  font-size:12px;margin-top:70px;
+}
+.cart-item{
+  display:grid;grid-template-columns:70px 1fr auto;
+  gap:13px;align-items:center;
+  padding:15px 0;border-bottom:1px solid var(--line);
+}
+.cart-item img{height:70px}
+.cart-item h4{
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;font-weight:500;
+}
+.cart-item p{color:var(--gold2);font-size:11px;margin-top:5px}
+.cart-controls{display:flex;align-items:center;gap:10px;margin-top:9px}
+.cart-controls button{
+  width:24px;height:24px;border:1px solid var(--gold);
+  color:var(--gold);background:transparent;
+}
+.remove-item{
+  background:none;border:0;color:#c29a78;
+  font-size:9px;align-self:start;
+}
+.cart-footer{border-top:1px solid var(--line);padding-top:22px}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:20px;font-size:13px}
+.cart-total strong{color:var(--gold2);font-size:17px}
+.checkout-btn{width:100%}
+
+/* Modal */
+
+.modal{
+  position:fixed;inset:0;z-index:1800;
+  background:rgba(0,0,0,.82);
+  backdrop-filter:blur(7px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;visibility:hidden;transition:.3s;
+}
+.modal.active{opacity:1;visibility:visible}
+.modal-box{
+  position:relative;width:min(800px,100%);
+  background:#17110e;border:1px solid var(--gold);
+  display:grid;grid-template-columns:1fr 1fr;
+  transform:translateY(20px);transition:.35s;
+}
+.modal.active .modal-box{transform:translateY(0)}
+.modal-image{min-height:360px}
+.modal-image img{height:100%}
+.modal-content{padding:40px;align-self:center}
+.modal-content small{color:var(--gold);letter-spacing:2px;font-size:9px}
+.modal-content h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;font-weight:400;margin:15px 0;
+}
+.modal-content p{color:var(--muted);font-size:11px;line-height:2;margin-bottom:20px}
+.modal-content strong{color:var(--gold2);display:block;margin-bottom:22px}
+.modal-close{
+  position:absolute;right:12px;top:8px;
+  z-index:2;border:0;background:none;
+  color:white;font-size:30px;
+}
+
+/* Toast */
+
+.toast{
+  position:fixed;right:25px;bottom:25px;
+  z-index:2200;background:var(--gold);
+  color:var(--black);padding:15px 22px;
+  font-size:11px;opacity:0;visibility:hidden;
+  transform:translateY(15px);transition:.3s;
+}
+.toast.show{opacity:1;visibility:visible;transform:translateY(0)}
+
+/* Reveal and motion */
+
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes rise{
+  from{opacity:0;transform:translateY(35px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes appear{
+  from{opacity:0;transform:scale(.97)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* Floating WhatsApp */
+
+.whatsapp{
+  position:fixed;right:24px;bottom:25px;
+  z-index:1200;width:52px;height:52px;
+  border-radius:50%;background:#b99a6a;
+  color:#080807;display:flex;align-items:center;
+  justify-content:center;font-size:22px;
+  box-shadow:0 5px 25px #0008;
+  transition:.3s;
+}
+.whatsapp:hover{transform:translateY(-5px) scale(1.05)}
+
+/* Responsive */
+
+@media(max-width:950px){
+  .nav-links{gap:15px}
+  .hero{padding:60px 5%}
+  .hero-image{height:420px}
+  .about{gap:45px}
+  .menu-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-main{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .announcement{font-size:8px;letter-spacing:1.5px}
+  .navbar{height:72px}
+  .logo{font-size:30px}
+  .menu-toggle{display:block}
+  .nav-links{
+    display:none;position:absolute;top:72px;left:0;width:100%;
+    padding:25px;background:#100c09;
+    border-bottom:1px solid var(--gold);
+    flex-direction:column;align-items:flex-start;
+  }
+  .nav-links.open{display:flex}
+  .nav-actions .nav-btn{display:none}
+  .hero{grid-template-columns:1fr;padding:65px 7%;gap:40px}
+  .hero h1{font-size:67px}
+  .hero-image{height:390px}
+  .hero-label{left:-8px}
+  section{padding:75px 6%}
+  .about{grid-template-columns:1fr;gap:45px}
+  .about-image{height:360px}
+  .menu-tools{align-items:stretch}
+  .search-box{width:100%}
+  .menu-grid{grid-template-columns:1fr}
+  .menu-img{height:300px}
+  .gallery-grid{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:220px 180px 180px;
+  }
+  .gallery-item:first-child{grid-row:span 2}
+  .reservation-form{grid-template-columns:1fr}
+  .reservation-form button{grid-column:1}
+  .footer-main{grid-template-columns:1fr 1fr;gap:35px 20px}
+  .modal-box{grid-template-columns:1fr;max-height:90vh;overflow:auto}
+  .modal-image{height:220px;min-height:220px}
+  .modal-content{padding:25px}
+  .modal-content h2{font-size:32px}
+  .intro-strip{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+  An Extraordinary Coffee Experience · Welcome to NOIRÉ
+</div>
+
+<header>
+  <nav class="navbar">
+    <a href="#home" class="logo">NOIRÉ<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">Our Story</a>
+      <a href="#menu">The Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reservation">Reservation</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="bag-trigger" onclick="toggleCart()">
+        BAG <span id="cartCount">0</span>
+      </button>
+      <a href="#reservation" class="nav-btn">Book a Table</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">The Art of Slow Living</div>
+
+    <h1>
+      A Moment<br>
+      of <em>Pure</em><br>
+      Indulgence.
+    </h1>
+
+    <p class="hero-description">
+      Discover a world where exceptional coffee,
+      refined atmosphere, and timeless elegance
+      come together in every little detail.
+    </p>
+
+    <a href="#menu" class="gold-button">
+      Explore Our Menu <span>→</span>
+    </a>
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200&q=85"
+      alt="Luxury NOIRÉ coffee shop interior">
+    <div class="hero-label">
+      <small>THE NOIRÉ EXPERIENCE</small>
+      <strong>Simply Extraordinary.</strong>
+    </div>
+  </div>
+</section>
+
+<div class="intro-strip">
+  <span>Premium Coffee</span><i>✦</i>
+  <span>Artisan Desserts</span><i>✦</i>
+  <span>Beautiful Moments</span><i>✦</i>
+  <span>Timeless Atmosphere</span>
+</div>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+  <div class="about-image reveal">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000&q=85"
+         alt="Freshly brewed specialty coffee">
+  </div>
+
+  <div class="about-content reveal">
+    <div class="eyebrow">Our Philosophy</div>
+    <h2>Beyond Coffee.<br><em>Beyond Ordinary.</em></h2>
+
+    <p>
+      At NOIRÉ, we believe the finest moments are often
+      the simplest ones. A beautifully crafted cup of
+      coffee, an intimate conversation, and an atmosphere
+      that invites you to slow down.
+    </p>
+
+    <p>
+      Every bean is carefully selected. Every cup is
+      thoughtfully prepared. Every visit is an invitation
+      to appreciate the beauty of everyday life.
+    </p>
+
+    <a href="#gallery" class="text-link">Discover Our World →</a>
+  </div>
+</section>
+
+<!-- MENU -->
+
+<section class="menu-section" id="menu">
+  <div class="section-heading reveal">
+    <div class="eyebrow">A Taste of Excellence</div>
+    <h2>Our Signature Menu</h2>
+    <p>Thoughtfully crafted for the moments worth savoring.</p>
+  </div>
+
+  <div class="menu-tools reveal">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All Selection</button>
+      <button class="filter-btn" data-filter="coffee">Coffee</button>
+      <button class="filter-btn" data-filter="noncoffee">Non Coffee</button>
+      <button class="filter-btn" data-filter="dessert">Dessert</button>
+    </div>
+    <input class="search-box" id="productSearch" type="search"
+           placeholder="Search our menu...">
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+
+    <article class="menu-card reveal" data-category="coffee"
+      data-name="Velvet Espresso" data-price="5.50"
+      data-image="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=900&q=85"
+      data-description="Rich, bold espresso with a beautifully balanced finish and delicate crema.">
+      <div class="menu-img" onclick="openProduct(this.closest('.menu-card'))">
+        <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=900&q=85" alt="Velvet Espresso">
+        <span class="product-tag">Bestseller</span>
+        <button class="quick-view">QUICK VIEW</button>
+      </div>
+      <div class="menu-info">
+        <small>Signature Coffee</small>
+        <h3>Velvet Espresso</h3>
+        <p>Bold espresso with a beautifully balanced finish.</p>
+        <div class="menu-bottom">
+          <span class="menu-price">$5.50</span>
+          <button class="add-btn" aria-label="Add Velvet Espresso" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal" data-category="coffee"
+      data-name="Golden Caramel Latte" data-price="6.80"
+      data-image="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900&q=85"
+      data-description="Silky steamed milk, rich espresso, and delicate caramel sweetness.">
+      <div class="menu-img" onclick="openProduct(this.closest('.menu-card'))">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900&q=85" alt="Golden Caramel Latte">
+        <span class="product-tag">House Favorite</span>
+        <button class="quick-view">QUICK VIEW</button>
+      </div>
+      <div class="menu-info">
+        <small>House Favorite</small>
+        <h3>Golden Caramel Latte</h3>
+        <p>Silky milk, espresso, and caramel sweetness.</p>
+        <div class="menu-bottom">
+          <span class="menu-price">$6.80</span>
+          <button class="add-btn" aria-label="Add Golden Caramel Latte" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal" data-category="coffee"
+      data-name="Midnight Cold Brew" data-price="6.20"
+      data-image="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=900&q=85"
+      data-description="Slow-steeped coffee with smooth, deep chocolate notes.">
+      <div class="menu-img" onclick="openProduct(this.closest('.menu-card'))">
+        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=900&q=85" alt="Midnight Cold Brew">
+        <span class="product-tag">Cold Collection</span>
+        <button class="quick-view">QUICK VIEW</button>
+      </div>
+      <div class="menu-info">
+        <small>Cold Collection</small>
+        <h3>Midnight Cold Brew</h3>
+        <p>Slow-steeped coffee with deep chocolate notes.</p>
+        <div class="menu-bottom">
+          <span class="menu-price">$6.20</span>
+          <button class="add-btn" aria-label="Add Midnight Cold Brew" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal" data-category="noncoffee"
+      data-name="Japanese Matcha" data-price="6.50"
+      data-image="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=900&q=85"
+      data-description="Premium Japanese matcha with a delicate and creamy texture.">
+      <div class="menu-img" onclick="openProduct(this.closest('.menu-card'))">
+        <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=900&q=85" alt="Japanese Matcha">
+        <span class="product-tag">Premium</span>
+        <button class="quick-view">QUICK VIEW</button>
+      </div>
+      <div class="menu-info">
+        <small>Premium Selection</small>
+        <h3>Japanese Matcha</h3>
+        <p>Premium matcha with a creamy, delicate texture.</p>
+        <div class="menu-bottom">
+          <span class="menu-price">$6.50</span>
+          <button class="add-btn" aria-label="Add Japanese Matcha" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal" data-category="dessert"
+      data-name="Dark Chocolate Cake" data-price="7.50"
+      data-image="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900&q=85"
+      data-description="Decadent chocolate layers with a silky ganache finish.">
+      <div class="menu-img" onclick="openProduct(this.closest('.menu-card'))">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900&q=85" alt="Dark Chocolate Cake">
+        <span class="product-tag">Artisan Dessert</span>
+        <button class="quick-view">QUICK VIEW</button>
+      </div>
+      <div class="menu-info">
+        <small>Artisan Dessert</small>
+        <h3>Dark Chocolate Cake</h3>
+        <p>Rich chocolate layers with a silky ganache finish.</p>
+        <div class="menu-bottom">
+          <span class="menu-price">$7.50</span>
+          <button class="add-btn" aria-label="Add Dark Chocolate Cake" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal" data-category="dessert"
+      data-name="Vanilla Cream Dessert" data-price="6.90"
+      data-image="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=900&q=85"
+      data-description="A delicate creamy dessert with a touch of elegance.">
+      <div class="menu-img" onclick="openProduct(this.closest('.menu-card'))">
+        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=900&q=85" alt="Vanilla Cream Dessert">
+        <span class="product-tag">Sweet Indulgence</span>
+        <button class="quick-view">QUICK VIEW</button>
+      </div>
+      <div class="menu-info">
+        <small>Sweet Indulgence</small>
+        <h3>Vanilla Cream Dessert</h3>
+        <p>A delicate creamy dessert with a touch of elegance.</p>
+        <div class="menu-bottom">
+          <span class="menu-price">$6.90</span>
+          <button class="add-btn" aria-label="Add Vanilla Cream Dessert" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal" data-category="coffee"
+      data-name="Classic Cappuccino" data-price="5.90"
+      data-image="https://images.unsplash.com/photo-1534778101976-62847782c213?w=900&q=85"
+      data-description="A timeless espresso classic with velvety milk foam.">
+      <div class="menu-img" onclick="openProduct(this.closest('.menu-card'))">
+        <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=900&q=85" alt="Classic Cappuccino">
+        <span class="product-tag">Classic</span>
+        <button class="quick-view">QUICK VIEW</button>
+      </div>
+      <div class="menu-info">
+        <small>Italian Classic</small>
+        <h3>Classic Cappuccino</h3>
+        <p>Espresso topped with beautifully textured milk foam.</p>
+        <div class="menu-bottom">
+          <span class="menu-price">$5.90</span>
+          <button class="add-btn" aria-label="Add Classic Cappuccino" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="menu-card reveal" data-category="noncoffee"
+      data-name="Golden Chocolate" data-price="6.40"
+      data-image="https://images.unsplash.com/photo-1542990253-0b8be6b6c7d0?w=900&q=85"
+      data-description="Smooth chocolate indulgence with a rich, comforting taste.">
+      <div class="menu-img" onclick="openProduct(this.closest('.menu-card'))">
+        <img src="https://images.unsplash.com/photo-1542990253-0b8be6b6c7d0?w=900&q=85" alt="Golden Chocolate">
+        <span class="product-tag">Signature</span>
+        <button class="quick-view">QUICK VIEW</button>
+      </div>
+      <div class="menu-info">
+        <small>Non Coffee</small>
+        <h3>Golden Chocolate</h3>
+        <p>Smooth chocolate indulgence, rich and comforting.</p>
+        <div class="menu-bottom">
+          <span class="menu-price">$6.40</span>
+          <button class="add-btn" aria-label="Add Golden Chocolate" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </article>
+
+    <div class="no-results" id="noResults">
+      No menu items found. Try another search.
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section class="experience reveal">
+  <div class="eyebrow">An Invitation to Unwind</div>
+  <h2>Where Every Sip Tells<br><em>A Beautiful Story.</em></h2>
+  <p>
+    Escape the ordinary. Find your favorite corner,
+    enjoy thoughtfully prepared coffee, and let
+    the world slow down for a moment.
+  </p>
+  <a href="#reservation" class="gold-button">Experience NOIRÉ →</a>
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+  <div class="section-heading reveal">
+    <div class="eyebrow">Inside NOIRÉ</div>
+    <h2>Spaces to Remember</h2>
+    <p>Every corner designed to make you feel something.</p>
+  </div>
+
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000&q=85" alt="Elegant coffee shop">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=800&q=85" alt="Coffee shop detail">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=85" alt="Cafe atmosphere">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=85" alt="Cafe seating">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=85" alt="Specialty coffee">
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+
+<section class="reservation" id="reservation">
+  <div class="section-heading reveal">
+    <div class="eyebrow">Your Table Awaits</div>
+    <h2>Make It a Moment.</h2>
+    <p>Reserve your place and let us take care of the little details.</p>
+  </div>
+
+  <form class="reservation-form reveal" id="reservationForm">
+    <input type="text" id="guestName" placeholder="Your Full Name" required>
+    <input type="email" id="guestEmail" placeholder="Email Address" required>
+    <input type="date" id="bookingDate" required>
+    <select id="guestCount" required>
+      <option value="">Number of Guests</option>
+      <option>1 Guest</option>
+      <option>2 Guests</option>
+      <option>3 Guests</option>
+      <option>4 Guests</option>
+      <option>5 Guests</option>
+      <option>6+ Guests</option>
+    </select>
+    <input type="time" id="bookingTime" required>
+    <input type="tel" id="guestPhone" placeholder="Phone Number" required>
+    <button class="gold-button" type="submit">Request a Reservation →</button>
+  </form>
+  <p class="form-message" id="reservationMessage">
+    Thank you! Your reservation request is ready.
+  </p>
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter">
+  <div class="eyebrow">A Little Note from NOIRÉ</div>
+  <h2>Stay in the Moment.</h2>
+  <p>Join our list for new creations, special moments, and café updates.</p>
+
+  <form class="newsletter-form" id="newsletterForm">
+    <input type="email" placeholder="Your email address" required>
+    <button type="submit">SUBSCRIBE →</button>
+  </form>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="#home" class="logo">NOIRÉ<span>.</span></a>
+      <p>
+        A refined destination for exceptional coffee,
+        timeless taste, and beautiful moments.
+      </p>
+    </div>
+
+    <div class="footer-column">
+      <h4>EXPLORE</h4>
+      <a href="#home">Home</a>
+      <a href="#about">Our Story</a>
+      <a href="#menu">Our Menu</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>VISIT US</h4>
+      <p>Your City, Your Country</p>
+      <p>Monday – Sunday</p>
+      <p>09:00 AM – 10:00 PM</p>
+    </div>
+
+    <div class="footer-column">
+      <h4>GET IN TOUCH</h4>
+      <a href="mailto:hello@noirecafe.com">Email Us</a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a href="#reservation">Reservations</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 NOIRÉ. ALL RIGHTS RESERVED.</p>
+    <p>DESIGNED & DEVELOPED WITH ♡ BY <span>BY CICI WEB</span></p>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+  <div class="cart-header">
+    <h2>Your Shopping Bag</h2>
+    <button onclick="toggleCart()" aria-label="Close bag">×</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <p class="empty-cart">Your bag is currently empty.</p>
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Subtotal</span>
+      <strong id="cartTotal">$0.00</strong>
+    </div>
+    <button class="gold-button checkout-btn" onclick="checkoutCart()">
+      Order via WhatsApp →
+    </button>
+  </div>
+</aside>
+
+<!-- PRODUCT QUICK VIEW -->
+
+<div class="modal" id="productModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeProduct()" aria-label="Close">×</button>
+    <div class="modal-image">
+      <img id="modalImage" src="" alt="Product preview">
+    </div>
+    <div class="modal-content">
+      <small>NOIRÉ SIGNATURE COLLECTION</small>
+      <h2 id="modalName">Product Name</h2>
+      <p id="modalDescription">Product description.</p>
+      <strong id="modalPrice">$0.00</strong>
+      <button class="gold-button" id="modalAddButton">Add to Bag →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- WHATSAPP -->
+
+<a class="whatsapp"
+   href="https://wa.me/6281234567890"
+   target="_blank"
+   rel="noopener"
+   aria-label="Contact NOIRÉ on WhatsApp">✆</a>
+
+<script>
+// ===================================
+// NOIRÉ INTERACTIVE WEBSITE
+// ===================================
+
+// Replace this with your real WhatsApp number.
+// Use international format without + or spaces.
+const WHATSAPP_NUMBER = "6281234567890";
+
+let cart = [];
+let toastTimer;
+
+// TOAST NOTIFICATION
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+
+// MOBILE NAVIGATION
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuToggle.textContent =
+    navLinks.classList.contains("open") ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+  });
+});
+
+// SHOPPING BAG
+
+function toggleCart() {
+  const drawer = document.getElementById("cartDrawer");
+  const overlay = document.getElementById("cartOverlay");
+
+  drawer.classList.toggle("active");
+  overlay.classList.toggle("active");
+  document.body.classList.toggle("locked");
+}
+
+function addToCart(button) {
+  const card = button.closest(".menu-card");
+
+  const name = card.dataset.name;
+  const price = Number(card.dataset.price);
+  const image = card.dataset.image;
+
+  const existing = cart.find(item => item.name === name);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      name,
+      price,
+      image,
+      quantity: 1
+    });
+  }
+
+  renderCart();
+  showToast(name + " added to your bag.");
+}
+
+function changeQuantity(index, amount) {
+  cart[index].quantity += amount;
+
+  if (cart[index].quantity <= 0) {
+    cart.splice(index, 1);
+  }
+
+  renderCart();
+}
+
+function removeItem(index) {
+  const name = cart[index].name;
+  cart.splice(index, 1);
+  renderCart();
+  showToast(name + " removed.");
+}
+
+function renderCart() {
+  const container = document.getElementById("cartItems");
+
+  const count = cart.reduce(
+    (total, item) => total + item.quantity, 0
+  );
+
+  document.getElementById("cartCount").textContent = count;
+
+  if (cart.length === 0) {
+    container.innerHTML =
+      '<p class="empty-cart">Your bag is currently empty.</p>';
+  } else {
+    container.innerHTML = cart.map((item, index) => `
+      <div class="cart-item">
+        <img src="${item.image}" alt="">
+        <div>
+          <h4>${item.name}</h4>
+          <p>$${item.price.toFixed(2)}</p>
+          <div class="cart-controls">
+            <button onclick="changeQuantity(${index},-1)">−</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeQuantity(${index},1)">+</button>
+          </div>
+        </div>
+        <button class="remove-item"
+          onclick="removeItem(${index})">Remove</button>
+      </div>
+    `).join("");
+  }
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  document.getElementById("cartTotal").textContent =
+    "$" + total.toFixed(2);
+}
+
+// WHATSAPP CHECKOUT
+
+function checkoutCart() {
+  if (cart.length === 0) {
+    showToast("Your shopping bag is empty.");
+    return;
+  }
+
+  const lines = cart.map(item =>
+    `${item.name} x ${item.quantity} - $${(item.price * item.quantity).toFixed(2)}`
+  );
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
+
+  const message =
+    "Hello NOIRÉ! I would like to place an order:\n\n" +
+    lines.join("\n") +
+    "\n\nTotal: $" + total.toFixed(2) +
+    "\n\nPlease confirm my order. Thank you!";
+
+  window.open(
+    "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+// PRODUCT QUICK VIEW
+
+function openProduct(card) {
+  const name = card.dataset.name;
+  const price = Number(card.dataset.price);
+  const image = card.dataset.image;
+  const description = card.dataset.description;
+
+  document.getElementById("modalImage").src = image;
+  document.getElementById("modalName").textContent = name;
+  document.getElementById("modalDescription").textContent = description;
+  document.getElementById("modalPrice").textContent =
+    "$" + price.toFixed(2);
+
+  document.getElementById("modalAddButton").onclick = () => {
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({name, price, image, quantity:1});
+    }
+
+    renderCart();
+    closeProduct();
+    showToast(name + " added to your bag.");
+  };
+
+  document.getElementById("productModal").classList.add("active");
+  document.body.classList.add("locked");
+}
+
+function closeProduct() {
+  document.getElementById("productModal").classList.remove("active");
+  document.body.classList.remove("locked");
+}
+
+function closeModalOutside(event) {
+  if (event.target.id === "productModal") {
+    closeProduct();
+  }
+}
+
+// ESCAPE KEY
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeProduct();
+
+    if (document.getElementById("cartDrawer").classList.contains("active")) {
+      toggleCart();
+    }
+  }
+});
+
+// MENU FILTER
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const cards = document.querySelectorAll(".menu-card");
+let activeFilter = "all";
+
+function filterMenu() {
+  const query = document.getElementById("productSearch")
+    .value.trim().toLowerCase();
+
+  let visible = 0;
+
+  cards.forEach(card => {
+    const matchesCategory =
+      activeFilter === "all" ||
+      card.dataset.category === activeFilter;
+
+    const matchesSearch =
+      card.dataset.name.toLowerCase().includes(query) ||
+      card.dataset.description.toLowerCase().includes(query);
+
+    const show = matchesCategory && matchesSearch;
+
+    card.style.display = show ? "" : "none";
+
+    if (show) visible++;
+  });
+
+  document.getElementById("noResults").style.display =
+    visible === 0 ? "block" : "none";
+}
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    activeFilter = button.dataset.filter;
+    filterMenu();
+  });
+});
+
+document.getElementById("productSearch")
+  .addEventListener("input", filterMenu);
+
+// RESERVATION
+
+const dateInput = document.getElementById("bookingDate");
+const today = new Date();
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+document.getElementById("reservationForm")
+  .addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = document.getElementById("guestName").value;
+    const email = document.getElementById("guestEmail").value;
+    const date = dateInput.value;
+    const guests = document.getElementById("guestCount").value;
+    const time = document.getElementById("bookingTime").value;
+    const phone = document.getElementById("guestPhone").value;
+
+    const message =
+      `Hello NOIRÉ! I would like to request a reservation.\n\n` +
+      `Name: ${name}\nEmail: ${email}\nDate: ${date}\n` +
+      `Time: ${time}\nGuests: ${guests}\nPhone: ${phone}`;
+
+    window.open(
+      "https://wa.me/" + WHATSAPP_NUMBER +
+      "?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+
+    document.getElementById("reservationMessage").style.display = "block";
+    event.target.reset();
+    dateInput.min = localToday;
+  });
+
+// NEWSLETTER DEMO
+
+document.getElementById("newsletterForm")
+  .addEventListener("submit", event => {
+    event.preventDefault();
+    showToast("Thank you for joining the NOIRÉ community!");
+    event.target.reset();
+  });
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// NAVIGATION ACTIVE STATE
+
+const sections = document.querySelectorAll("main section[id]");
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll(".nav-links a").forEach(link => {
+        link.style.color =
+          link.getAttribute("href") === "#" + entry.target.id
+            ? "var(--gold2)"
+            : "";
+      });
+    }
+  });
+}, {rootMargin:"-30% 0px -60% 0px"});
+
+sections.forEach(section => sectionObserver.observe(section));
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#641e2b">
+<title>AMARÉLLE — Café & Social House</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --wine:#641e2b;
+  --wine-dark:#42121d;
+  --cream:#f8f2e9;
+  --paper:#eee4d7;
+  --gold:#c5a36a;
+  --ink:#30231f;
+  --muted:#82756b;
+  --white:#fffaf3;
+  --serif:'Playfair Display',serif;
+  --display:'Italiana',serif;
+  --sans:'DM Sans',sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--sans);
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+img{display:block;width:100%;object-fit:cover}
+::selection{background:var(--wine);color:var(--cream)}
+
+.container{width:min(1200px,88%);margin:auto}
+.eyebrow{
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:700;
+}
+.section-heading{
+  font-family:var(--display);
+  font-size:clamp(42px,6vw,76px);
+  font-weight:400;
+  line-height:1.05;
+}
+.section-heading em{font-family:var(--serif);font-weight:400}
+.gold-line{width:55px;height:1px;background:var(--gold);margin:22px 0}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  border:1px solid var(--wine);
+  background:var(--wine);
+  color:var(--cream);
+  padding:15px 25px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.35s;
+}
+.btn:hover{background:transparent;color:var(--wine);transform:translateY(-3px)}
+.btn-light{border-color:var(--cream);background:var(--cream);color:var(--wine)}
+.btn-light:hover{background:transparent;color:var(--cream)}
+.btn-outline{background:transparent;color:var(--wine)}
+.btn-outline:hover{background:var(--wine);color:var(--cream)}
+
+/* NAVIGATION */
+.navbar{
+  position:fixed;
+  top:0;left:0;width:100%;
+  z-index:1000;
+  padding:23px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--white);
+  transition:.4s;
+}
+.navbar.scrolled{
+  background:var(--wine);
+  padding:14px 5%;
+  box-shadow:0 5px 30px #0002;
+}
+.brand{
+  font-family:var(--display);
+  font-size:30px;
+  letter-spacing:4px;
+  white-space:nowrap;
+}
+.brand small{
+  display:block;
+  font-family:var(--sans);
+  font-size:8px;
+  letter-spacing:4px;
+  text-align:center;
+  margin-top:2px;
+}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-actions{display:flex;align-items:center;gap:20px}
+.cart-button{
+  color:var(--white);
+  border:1px solid #ffffff80;
+  background:transparent;
+  padding:10px 15px;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.cart-count{
+  display:inline-grid;
+  place-items:center;
+  background:var(--gold);
+  color:var(--wine-dark);
+  border-radius:50%;
+  width:18px;height:18px;
+  margin-left:7px;
+  font-size:9px;
+}
+.menu-toggle{
+  display:none;
+  border:0;
+  background:none;
+  color:white;
+  font-size:25px;
+}
+
+/* HERO */
+.hero{
+  min-height:780px;
+  height:100svh;
+  max-height:1000px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:var(--white);
+  background:
+    linear-gradient(90deg,#190b0b88,#190b0b35,#190b0b88),
+    linear-gradient(0deg,#190b0b80,transparent 60%),
+    url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=2200&q=90') center/cover;
+}
+.hero-content{position:relative;z-index:2;padding:100px 20px 40px}
+.hero-kicker{
+  font-size:11px;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  margin-bottom:30px;
+  color:#e9d8bd;
+}
+.hero h1{
+  font-family:var(--display);
+  font-size:clamp(85px,17vw,220px);
+  font-weight:400;
+  line-height:.8;
+  letter-spacing:4px;
+}
+.hero-subtitle{
+  font-family:var(--serif);
+  font-size:clamp(18px,2vw,25px);
+  font-style:italic;
+  margin:32px 0 38px;
+}
+.hero-bottom{
+  position:absolute;
+  bottom:35px;
+  left:6%;
+  right:6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#f4e9da;
+}
+.scroll-indicator{display:flex;align-items:center;gap:12px}
+.scroll-indicator span{width:40px;height:1px;background:var(--gold)}
+
+/* MARQUEE */
+.marquee{
+  overflow:hidden;
+  background:var(--wine);
+  color:var(--cream);
+  padding:20px 0;
+}
+.marquee-track{
+  display:flex;
+  width:max-content;
+  animation:marquee 28s linear infinite;
+}
+.marquee-item{
+  display:flex;
+  align-items:center;
+  gap:35px;
+  padding-right:35px;
+  font-family:var(--display);
+  font-size:23px;
+  letter-spacing:2px;
+  white-space:nowrap;
+}
+.marquee-item span{color:var(--gold);font-size:16px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* INTRO */
+.intro{padding:125px 0 130px;text-align:center}
+.intro .eyebrow{margin-bottom:25px}
+.intro h2{
+  max-width:850px;
+  margin:auto;
+  font-family:var(--display);
+  font-size:clamp(42px,6vw,76px);
+  line-height:1.13;
+  font-weight:400;
+}
+.intro h2 em{font-family:var(--serif)}
+.intro p{
+  max-width:550px;
+  margin:28px auto 32px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+/* MENU */
+.menu-section{
+  padding:110px 0 130px;
+  background:var(--paper);
+}
+.menu-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:50px;
+}
+.menu-header p{
+  max-width:340px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+.menu-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:35px;
+}
+.filter-btn{
+  border:1px solid #c9b9a8;
+  background:transparent;
+  color:var(--ink);
+  padding:11px 18px;
+  font-size:9px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+.filter-btn.active,.filter-btn:hover{
+  background:var(--wine);
+  color:var(--cream);
+  border-color:var(--wine);
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+}
+.menu-card{
+  background:var(--cream);
+  transition:.4s;
+  animation:fadeUp .5s both;
+}
+.menu-card:hover{transform:translateY(-8px);box-shadow:0 18px 35px #3c20151c}
+.menu-image{height:230px;overflow:hidden;position:relative}
+.menu-image img{height:100%;transition:.7s}
+.menu-card:hover .menu-image img{transform:scale(1.08)}
+.menu-tag{
+  position:absolute;
+  top:14px;left:14px;
+  background:var(--wine);
+  color:var(--cream);
+  padding:7px 10px;
+  font-size:8px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.menu-info{padding:20px}
+.menu-info h3{
+  font-family:var(--serif);
+  font-size:20px;
+  font-weight:400;
+}
+.menu-info p{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+  margin:10px 0 18px;
+  min-height:35px;
+}
+.menu-bottom{display:flex;justify-content:space-between;align-items:center}
+.price{font-size:13px;font-weight:700;color:var(--wine)}
+.add-btn{
+  width:33px;height:33px;
+  border:1px solid var(--wine);
+  background:transparent;
+  color:var(--wine);
+  font-size:19px;
+  transition:.3s;
+}
+.add-btn:hover{background:var(--wine);color:white}
+.menu-footer{text-align:center;margin-top:50px}
+
+/* EXPERIENCE */
+.experience{padding:130px 0}
+.experience-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:100px;
+  align-items:center;
+}
+.experience-visual{
+  min-height:590px;
+  position:relative;
+}
+.experience-main{
+  width:78%;
+  height:510px;
+  object-fit:cover;
+}
+.experience-circle{
+  position:absolute;
+  width:230px;height:230px;
+  border-radius:50%;
+  object-fit:cover;
+  right:0;bottom:0;
+  border:12px solid var(--cream);
+}
+.experience-number{
+  position:absolute;
+  left:0;bottom:0;
+  transform:translateY(45px);
+  font-family:var(--display);
+  font-size:100px;
+  color:var(--wine);
+  opacity:.12;
+}
+.experience-copy p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:2.1;
+  margin:22px 0;
+}
+.experience-details{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  margin:35px 0;
+  padding:25px 0;
+  border-top:1px solid #d9cdbf;
+  border-bottom:1px solid #d9cdbf;
+}
+.detail strong{
+  display:block;
+  font-family:var(--serif);
+  font-size:22px;
+  font-weight:400;
+  margin-bottom:7px;
+}
+.detail span{font-size:9px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+
+/* SIGNATURE */
+.signature{
+  background:var(--wine);
+  color:var(--cream);
+  padding:110px 0;
+  position:relative;
+  overflow:hidden;
+}
+.signature:after{
+  content:'A';
+  position:absolute;
+  right:3%;top:-120px;
+  font-family:var(--display);
+  font-size:500px;
+  color:#ffffff08;
+  pointer-events:none;
+}
+.signature-grid{
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:80px;
+  align-items:center;
+}
+.signature-copy p{
+  color:#e5d1c5;
+  font-size:12px;
+  line-height:2;
+  max-width:370px;
+  margin:25px 0 35px;
+}
+.signature-image{height:490px;position:relative}
+.signature-image img{height:100%}
+.signature-label{
+  position:absolute;
+  bottom:25px;left:25px;
+  background:var(--cream);
+  color:var(--wine);
+  padding:17px 22px;
+  font-family:var(--serif);
+  font-size:18px;
+}
+
+/* GALLERY */
+.gallery-section{padding:120px 0}
+.gallery-heading{text-align:center;margin-bottom:55px}
+.gallery-heading p{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:15px;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:1.1fr .8fr 1fr;
+  grid-template-rows:250px 250px;
+  gap:15px;
+}
+.gallery-item{overflow:hidden;position:relative}
+.gallery-item:first-child{grid-row:span 2}
+.gallery-item:nth-child(4){grid-column:2/4}
+.gallery-item img{height:100%;transition:.7s}
+.gallery-item:hover img{transform:scale(1.07)}
+.gallery-caption{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  padding:25px 18px 15px;
+  color:white;
+  background:linear-gradient(transparent,#0009);
+  font-family:var(--serif);
+  font-size:18px;
+}
+
+/* RESERVATION */
+.reservation{
+  background:var(--wine-dark);
+  color:var(--cream);
+  padding:115px 0;
+}
+.reservation-grid{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:90px;
+  align-items:center;
+}
+.reservation-copy p{
+  color:#ddc9bd;
+  font-size:12px;
+  line-height:2;
+  margin:25px 0;
+  max-width:370px;
+}
+.reservation-meta{
+  border-top:1px solid #ffffff30;
+  margin-top:35px;
+  padding-top:25px;
+}
+.reservation-meta div{margin-bottom:15px}
+.reservation-meta small{
+  display:block;
+  font-size:9px;
+  color:var(--gold);
+  letter-spacing:2px;
+  margin-bottom:7px;
+}
+.reservation-meta span{font-size:12px;color:#eadbd1}
+.booking-form{
+  background:var(--cream);
+  color:var(--ink);
+  padding:45px;
+}
+.booking-form h3{
+  font-family:var(--display);
+  font-size:36px;
+  font-weight:400;
+  margin-bottom:10px;
+}
+.booking-form>p{font-size:11px;color:var(--muted);margin-bottom:30px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.form-group{margin-bottom:18px}
+.form-group label{
+  display:block;
+  font-size:9px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:9px;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;
+  border:1px solid #d9cbbb;
+  background:transparent;
+  padding:14px;
+  outline:none;
+  color:var(--ink);
+  font-size:11px;
+  border-radius:0;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--wine)}
+.form-group textarea{resize:vertical;min-height:80px}
+.booking-form .btn{width:100%;margin-top:5px}
+
+/* FOOTER */
+.footer{
+  background:#271318;
+  color:var(--cream);
+  padding:75px 0 25px;
+}
+.footer-top{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:50px;
+  padding-bottom:55px;
+}
+.footer-brand .brand{font-size:34px}
+.footer-brand p{
+  max-width:260px;
+  color:#b9a6a0;
+  font-size:11px;
+  line-height:2;
+  margin-top:20px;
+}
+.footer-column h4{
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:22px;
+}
+.footer-column a,.footer-column p{
+  display:block;
+  font-size:11px;
+  color:#d3c4be;
+  margin-bottom:13px;
+  line-height:1.7;
+  transition:.3s;
+}
+.footer-column a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid #ffffff20;
+  padding-top:22px;
+  display:flex;
+  justify-content:space-between;
+  color:#a8948e;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+/* CART DRAWER */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:#160a0dbb;
+  z-index:1500;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+}
+.overlay.show{opacity:1;visibility:visible}
+.cart-drawer{
+  position:fixed;
+  top:0;right:0;
+  width:min(430px,100%);
+  height:100%;
+  background:var(--cream);
+  z-index:1600;
+  padding:30px;
+  transform:translateX(100%);
+  transition:.4s ease;
+  display:flex;
+  flex-direction:column;
+}
+.cart-drawer.show{transform:translateX(0)}
+.cart-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:25px;
+  border-bottom:1px solid #d9cbbb;
+}
+.cart-head h3{font-family:var(--display);font-size:32px;font-weight:400}
+.close-cart{
+  border:0;background:none;
+  font-size:25px;color:var(--wine);
+}
+.cart-items{flex:1;overflow:auto;padding:20px 0}
+.cart-empty{text-align:center;color:var(--muted);font-size:12px;padding:60px 0}
+.cart-item{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+  padding:15px 0;
+  border-bottom:1px solid #e3d8cb;
+}
+.cart-item h4{font-family:var(--serif);font-size:16px;font-weight:400}
+.cart-item small{display:block;color:var(--muted);margin-top:5px}
+.cart-controls{display:flex;align-items:center;gap:10px;margin-top:10px}
+.cart-controls button{
+  width:25px;height:25px;
+  border:1px solid #cbb9a8;
+  background:transparent;
+}
+.cart-item-price{font-size:12px;font-weight:700;color:var(--wine)}
+.cart-total{
+  border-top:1px solid #d9cbbb;
+  padding-top:20px;
+}
+.total-line{display:flex;justify-content:space-between;margin-bottom:20px;font-size:13px}
+.cart-total .btn{width:100%}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:25px;left:50%;
+  transform:translate(-50%,20px);
+  background:var(--wine-dark);
+  color:white;
+  padding:14px 22px;
+  font-size:11px;
+  z-index:2000;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ANIMATIONS */
+.reveal{
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .nav-links{gap:16px}
+  .nav-links a{font-size:9px}
+  .menu-grid{grid-template-columns:repeat(2,1fr)}
+  .experience-grid,.signature-grid,.reservation-grid{gap:45px}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .navbar{padding:16px 6%}
+  .brand{font-size:25px}
+  .menu-toggle{display:block}
+  .nav-links{
+    position:absolute;
+    top:100%;left:0;width:100%;
+    background:var(--wine);
+    padding:25px 6%;
+    display:none;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:22px;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:11px}
+  .nav-actions{gap:12px}
+  .hero{min-height:680px}
+  .hero h1{font-size:clamp(75px,19vw,135px)}
+  .hero-bottom{font-size:8px}
+  .hero-bottom>span:last-child{display:none}
+  .intro{padding:90px 0}
+  .menu-section,.experience,.gallery-section{padding:85px 0}
+  .menu-header{display:block}
+  .menu-header p{margin-top:20px}
+  .menu-grid{gap:15px}
+  .menu-image{height:190px}
+  .menu-info{padding:15px}
+  .menu-info h3{font-size:17px}
+  .menu-info p{font-size:9px}
+  .experience-grid,.signature-grid,.reservation-grid{grid-template-columns:1fr}
+  .experience-grid{gap:65px}
+  .experience-visual{min-height:470px}
+  .experience-main{height:420px}
+  .experience-circle{width:170px;height:170px}
+  .experience-number{font-size:75px}
+  .signature-grid{gap:45px}
+  .signature-image{height:380px}
+  .gallery-grid{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:220px 180px 180px;
+  }
+  .gallery-item:first-child{grid-row:span 2}
+  .gallery-item:nth-child(4){grid-column:1/3}
+  .reservation-grid{gap:45px}
+  .booking-form{padding:28px 22px}
+  .footer-top{gap:35px}
+  .footer-bottom{gap:15px;flex-direction:column}
+}
+@media(max-width:420px){
+  .container{width:90%}
+  .menu-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .menu-image{height:145px}
+  .menu-info{padding:12px}
+  .menu-info h3{font-size:15px}
+  .menu-info p{min-height:50px}
+  .filter-btn{padding:9px 12px;font-size:8px}
+  .form-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-brand{grid-column:1/3}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar" id="navbar">
+  <a href="#home" class="brand">
+    AMARÉLLE
+    <small>CAFÉ & SOCIAL HOUSE</small>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#story">Our Story</a>
+    <a href="#menu">The Menu</a>
+    <a href="#experience">Experience</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reservation">Reservations</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="cart-button" onclick="openCart()">
+      BAG <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-kicker">A little escape in every moment</div>
+    <h1>AMARÉLLE</h1>
+    <p class="hero-subtitle">Where good taste meets good company.</p>
+    <a href="#menu" class="btn btn-light">Discover Our Menu <span>↗</span></a>
+  </div>
+
+  <div class="hero-bottom">
+    <span>Est. 2026 · A place to slow down</span>
+    <div class="scroll-indicator"><span></span> SCROLL TO EXPLORE</div>
+    <span>Good coffee. Better moments.</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-item">SLOW MORNINGS <span>✦</span> GOOD COFFEE <span>✦</span> BEAUTIFUL MOMENTS <span>✦</span> MADE WITH LOVE <span>✦</span></div>
+    <div class="marquee-item">SLOW MORNINGS <span>✦</span> GOOD COFFEE <span>✦</span> BEAUTIFUL MOMENTS <span>✦</span> MADE WITH LOVE <span>✦</span></div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro" id="story">
+  <div class="container reveal">
+    <div class="eyebrow">Welcome to Amarélle</div>
+    <h2>A beautiful place for <em>unhurried</em> moments.</h2>
+    <p>
+      More than just a café, Amarélle is a little world of its own.
+      A place where thoughtful flavours, warm conversations and
+      beautiful surroundings come together.
+    </p>
+    <a href="#experience" class="btn btn-outline">Our Philosophy ↗</a>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="menu-header reveal">
+      <div>
+        <div class="eyebrow">Made to be enjoyed</div>
+        <h2 class="section-heading">The <em>menu.</em></h2>
+      </div>
+      <p>
+        From carefully brewed coffee to delightful little treats,
+        every creation is made to make your day a little more special.
+      </p>
+    </div>
+
+    <div class="menu-filters reveal">
+      <button class="filter-btn active" data-filter="all">All Items</button>
+      <button class="filter-btn" data-filter="coffee">Coffee</button>
+      <button class="filter-btn" data-filter="noncoffee">Non Coffee</button>
+      <button class="filter-btn" data-filter="food">Main Course</button>
+      <button class="filter-btn" data-filter="dessert">Desserts</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+
+      <article class="menu-card" data-category="coffee">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=85" alt="Iced latte">
+          <span class="menu-tag">Bestseller</span>
+        </div>
+        <div class="menu-info">
+          <h3>Velvet Latte</h3>
+          <p>Rich espresso blended with silky steamed milk.</p>
+          <div class="menu-bottom">
+            <span class="price" data-price="5.50">$5.50</span>
+            <button class="add-btn" data-name="Velvet Latte" data-price="5.50">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="coffee">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=85" alt="Cappuccino">
+        </div>
+        <div class="menu-info">
+          <h3>Classic Cappuccino</h3>
+          <p>Espresso, steamed milk and delicate foam.</p>
+          <div class="menu-bottom">
+            <span class="price">$4.80</span>
+            <button class="add-btn" data-name="Classic Cappuccino" data-price="4.80">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="noncoffee">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=85" alt="Matcha latte">
+          <span class="menu-tag">Signature</span>
+        </div>
+        <div class="menu-info">
+          <h3>Japanese Matcha</h3>
+          <p>Premium matcha with a smooth creamy finish.</p>
+          <div class="menu-bottom">
+            <span class="price">$6.20</span>
+            <button class="add-btn" data-name="Japanese Matcha" data-price="6.20">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="noncoffee">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=85" alt="Fresh fruit drink">
+        </div>
+        <div class="menu-info">
+          <h3>Rosé Lemonade</h3>
+          <p>Fresh citrus, delicate sweetness and a floral touch.</p>
+          <div class="menu-bottom">
+            <span class="price">$4.50</span>
+            <button class="add-btn" data-name="Rosé Lemonade" data-price="4.50">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="food">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=700&q=85" alt="Brunch meal">
+        </div>
+        <div class="menu-info">
+          <h3>Garden Brunch</h3>
+          <p>A fresh and colourful plate for a perfect morning.</p>
+          <div class="menu-bottom">
+            <span class="price">$12.50</span>
+            <button class="add-btn" data-name="Garden Brunch" data-price="12.50">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="food">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Pasta">
+        </div>
+        <div class="menu-info">
+          <h3>Truffle Pasta</h3>
+          <p>Fresh pasta with a rich, creamy truffle sauce.</p>
+          <div class="menu-bottom">
+            <span class="price">$14.00</span>
+            <button class="add-btn" data-name="Truffle Pasta" data-price="14.00">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="dessert">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85" alt="Chocolate cake">
+          <span class="menu-tag">Favourite</span>
+        </div>
+        <div class="menu-info">
+          <h3>Chocolate Éclair</h3>
+          <p>Delicate pastry filled with rich chocolate cream.</p>
+          <div class="menu-bottom">
+            <span class="price">$6.80</span>
+            <button class="add-btn" data-name="Chocolate Éclair" data-price="6.80">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card" data-category="dessert">
+        <div class="menu-image">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=85" alt="Cheesecake">
+        </div>
+        <div class="menu-info">
+          <h3>Vanilla Cheesecake</h3>
+          <p>Silky vanilla cheesecake with a buttery crust.</p>
+          <div class="menu-bottom">
+            <span class="price">$7.20</span>
+            <button class="add-btn" data-name="Vanilla Cheesecake" data-price="7.20">+</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="menu-footer reveal">
+      <p class="eyebrow" style="margin-bottom:20px">A little something for everyone</p>
+      <a href="#reservation" class="btn btn-outline">Plan Your Visit ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="container experience-grid">
+    <div class="experience-visual reveal">
+      <img class="experience-main" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85" alt="Cafe interior">
+      <img class="experience-circle" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=85" alt="Coffee">
+      <div class="experience-number">01</div>
+    </div>
+
+    <div class="experience-copy reveal">
+      <div class="eyebrow">The Amarélle experience</div>
+      <h2 class="section-heading">Not just coffee.<br><em>A feeling.</em></h2>
+      <div class="gold-line"></div>
+      <p>
+        We believe the best moments are often the simplest ones.
+        A familiar face, a favourite drink, a conversation that lasts
+        a little longer than expected.
+      </p>
+      <p>
+        Every corner of Amarélle is designed to make you feel welcome.
+        Come for the coffee, stay for the atmosphere.
+      </p>
+
+      <div class="experience-details">
+        <div class="detail">
+          <strong>Thoughtful</strong>
+          <span>Every little detail</span>
+        </div>
+        <div class="detail">
+          <strong>Personal</strong>
+          <span>Made with care</span>
+        </div>
+      </div>
+
+      <a href="#reservation" class="btn">Come Say Hello ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<section class="signature">
+  <div class="container signature-grid">
+    <div class="signature-copy reveal">
+      <div class="eyebrow">Our signature selection</div>
+      <h2 class="section-heading">A taste of<br><em>something special.</em></h2>
+      <p>
+        Discover the little creations that make Amarélle unique.
+        Beautifully prepared, thoughtfully served and always
+        worth coming back for.
+      </p>
+      <a href="#menu" class="btn btn-light">Explore the Menu ↗</a>
+    </div>
+
+    <div class="signature-image reveal">
+      <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=1200&q=90" alt="Signature dessert">
+      <div class="signature-label">Made for your little moments.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="gallery-heading reveal">
+      <div class="eyebrow">A glimpse of our world</div>
+      <h2 class="section-heading">Moments at <em>Amarélle.</em></h2>
+      <p>Little details, lovely flavours and moments worth remembering.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=85" alt="Cafe atmosphere">
+        <div class="gallery-caption">A place to unwind</div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=800&q=85" alt="Cafe table">
+        <div class="gallery-caption">Little details</div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=85" alt="Coffee shop">
+        <div class="gallery-caption">Warm hospitality</div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=1200&q=85" alt="Coffee and pastries">
+        <div class="gallery-caption">Coffee, conversations & everything in between</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reservation">
+  <div class="container reservation-grid">
+    <div class="reservation-copy reveal">
+      <div class="eyebrow">Your table is waiting</div>
+      <h2 class="section-heading">Let's make<br><em>some memories.</em></h2>
+      <p>
+        Planning a brunch, a little catch-up or a special celebration?
+        We would love to save a seat for you.
+      </p>
+
+      <div class="reservation-meta">
+        <div>
+          <small>OPENING HOURS</small>
+          <span>Monday – Sunday · 08:00 AM – 10:00 PM</span>
+        </div>
+        <div>
+          <small>LOCATION</small>
+          <span>Your Café Address, Your City</span>
+        </div>
+        <div>
+          <small>CONTACT</small>
+          <span>hello@amarellecafe.com</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="booking-form reveal" id="bookingForm">
+      <h3>Make a reservation.</h3>
+      <p>Tell us a little about your visit.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="guestName">Your Name</label>
+          <input id="guestName" type="text" placeholder="Full name" required>
+        </div>
+        <div class="form-group">
+          <label for="guestPhone">Phone Number</label>
+          <input id="guestPhone" type="tel" placeholder="+1 000 000 000" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="bookingDate">Date</label>
+          <input id="bookingDate" type="date" required>
+        </div>
+        <div class="form-group">
+          <label for="bookingTime">Time</label>
+          <select id="bookingTime" required>
+            <option value="">Choose a time</option>
+            <option>08:00 AM</option>
+            <option>09:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>01:00 PM</option>
+            <option>02:00 PM</option>
+            <option>03:00 PM</option>
+            <option>04:00 PM</option>
+            <option>05:00 PM</option>
+            <option>06:00 PM</option>
+            <option>07:00 PM</option>
+            <option>08:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="guestCount">Number of Guests</label>
+          <select id="guestCount" required>
+            <option value="">Select guests</option>
+            <option>1 Person</option>
+            <option>2 People</option>
+            <option>3 People</option>
+            <option>4 People</option>
+            <option>5 People</option>
+            <option>6 People</option>
+            <option>7+ People</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="occasion">Occasion</label>
+          <select id="occasion">
+            <option>Just a visit</option>
+            <option>Birthday</option>
+            <option>Anniversary</option>
+            <option>Business Meeting</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="bookingNote">Special Request</label>
+        <textarea id="bookingNote" placeholder="Anything we should know?"></textarea>
+      </div>
+
+      <button type="submit" class="btn">Request a Table ↗</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="brand">AMARÉLLE<small>CAFÉ & SOCIAL HOUSE</small></a>
+        <p>A little escape from the everyday. Good taste, warm moments and lovely company.</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="#story">Our Story</a>
+        <a href="#menu">Our Menu</a>
+        <a href="#experience">Experience</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Visit Us</h4>
+        <p>Your Café Address<br>Your City, Your Country</p>
+        <p>Monday – Sunday<br>08:00 AM – 10:00 PM</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Get in Touch</h4>
+        <a href="mailto:hello@amarellecafe.com">Email Us</a>
+        <a href="#" id="footerInstagram">Instagram</a>
+        <a href="#reservation">Reservations</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 AMARÉLLE CAFÉ. ALL RIGHTS RESERVED.</span>
+      <span>MADE WITH LOVE & A LITTLE COFFEE.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART DRAWER -->
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your Bag</h3>
+    <button class="close-cart" onclick="closeCart()" aria-label="Close cart">×</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Your bag is currently empty.</div>
+  </div>
+
+  <div class="cart-total">
+    <div class="total-line">
+      <span>Subtotal</span>
+      <strong id="cartTotal">$0.00</strong>
+    </div>
+    <button class="btn" onclick="checkout()">Order via WhatsApp ↗</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast">Added to your bag.</div>
+
+<script>
+/* =====================================
+   CONFIGURATION
+===================================== */
+
+// Replace this with the café's WhatsApp number.
+// Use international format without + or spaces.
+const WHATSAPP_NUMBER = "6281234567890";
+
+// Replace with the real Instagram URL.
+const INSTAGRAM_URL = "https://www.instagram.com/";
+
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+const navbar = document.getElementById("navbar");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+window.addEventListener("scroll", () => {
+  navbar.classList.toggle("scrolled", window.scrollY > 60);
+});
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuToggle.textContent = navLinks.classList.contains("open") ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+  });
+});
+
+
+/* =====================================
+   MENU FILTERS
+===================================== */
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const menuCards = document.querySelectorAll(".menu-card");
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    const filter = button.dataset.filter;
+
+    menuCards.forEach(card => {
+      const match = filter === "all" || card.dataset.category === filter;
+      card.style.display = match ? "block" : "none";
+    });
+  });
+});
+
+
+/* =====================================
+   SHOPPING CART
+===================================== */
+
+let cart = [];
+
+function formatPrice(value) {
+  return "$" + value.toFixed(2);
+}
+
+function addToCart(name, price) {
+  const existing = cart.find(item => item.name === name);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({ name, price, quantity: 1 });
+  }
+
+  updateCart();
+  showToast(name + " added to your bag.");
+}
+
+document.querySelectorAll(".add-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    addToCart(button.dataset.name, Number(button.dataset.price));
+  });
+});
+
+function updateCart() {
+  const cartItems = document.getElementById("cartItems");
+  const cartCount = document.getElementById("cartCount");
+  const cartTotal = document.getElementById("cartTotal");
+
+  const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+  cartCount.textContent = totalQuantity;
+  cartTotal.textContent = formatPrice(totalPrice);
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<div class="cart-empty">Your bag is currently empty.</div>';
+    return;
+  }
+
+  cartItems.innerHTML = cart.map((item, index) => `
+    <div class="cart-item">
+      <div>
+        <h4>${escapeHTML(item.name)}</h4>
+        <small>${formatPrice(item.price)} each</small>
+        <div class="cart-controls">
+          <button onclick="changeQuantity(${index}, -1)" aria-label="Decrease quantity">−</button>
+          <span>${item.quantity}</span>
+          <button onclick="changeQuantity(${index}, 1)" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div class="cart-item-price">${formatPrice(item.price * item.quantity)}</div>
+    </div>
+  `).join("");
+}
+
+function changeQuantity(index, amount) {
+  cart[index].quantity += amount;
+
+  if (cart[index].quantity <= 0) {
+    cart.splice(index, 1);
+  }
+
+  updateCart();
+}
+
+function openCart() {
+  document.getElementById("cartDrawer").classList.add("show");
+  document.getElementById("cartOverlay").classList.add("show");
+  document.body.classList.add("locked");
+}
+
+function closeCart() {
+  document.getElementById("cartDrawer").classList.remove("show");
+  document.getElementById("cartOverlay").classList.remove("show");
+  document.body.classList.remove("locked");
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    showToast("Your bag is empty.");
+    return;
+  }
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+  let message = "Hello Amarélle! I'd like to place an order:%0A%0A";
+
+  cart.forEach(item => {
+    message += `${encodeURIComponent(item.name)} x ${item.quantity} — ${formatPrice(item.price * item.quantity)}%0A`;
+  });
+
+  message += `%0ATotal: ${formatPrice(total)}%0A%0APlease let me know the next steps.`;
+
+  window.open(
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+
+
+/* =====================================
+   RESERVATION FORM
+===================================== */
+
+const bookingDate = document.getElementById("bookingDate");
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+  .toISOString().split("T")[0];
+
+bookingDate.min = localToday;
+
+document.getElementById("bookingForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("guestName").value.trim();
+  const phone = document.getElementById("guestPhone").value.trim();
+  const date = document.getElementById("bookingDate").value;
+  const time = document.getElementById("bookingTime").value;
+  const guests = document.getElementById("guestCount").value;
+  const occasion = document.getElementById("occasion").value;
+  const note = document.getElementById("bookingNote").value.trim();
+
+  if (!name || !phone || !date || !time || !guests) {
+    showToast("Please complete the required fields.");
+    return;
+  }
+
+  const message =
+`Hello Amarélle! I'd like to request a reservation.
+
+Name: ${name}
+Phone: ${phone}
+Date: ${date}
+Time: ${time}
+Guests: ${guests}
+Occasion: ${occasion}
+Special Request: ${note || "None"}
+
+Please confirm my reservation. Thank you!`;
+
+  const whatsappURL =
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappURL, "_blank", "noopener,noreferrer");
+});
+
+
+/* =====================================
+   INSTAGRAM LINK
+===================================== */
+
+document.getElementById("footerInstagram").href = INSTAGRAM_URL;
+
+
+/* =====================================
+   SCROLL REVEAL ANIMATION
+===================================== */
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+
+/* =====================================
+   TOAST MESSAGE
+===================================== */
+
+let toastTimeout;
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimeout);
+
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2400);
+}
+
+
+/* =====================================
+   HTML ESCAPING
+===================================== */
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+
+/* INITIALIZE */
+updateCart();
+</script>
+
+</body>
+</html>

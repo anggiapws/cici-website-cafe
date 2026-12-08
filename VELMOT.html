@@ -1,0 +1,2170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d0b">
+  <title>VELMOT — The Art of Coffee</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===================================
+       01. ROOT & RESET
+    =================================== */
+
+    :root {
+      --black: #100d0b;
+      --black-soft: #17120f;
+      --brown: #2a1b14;
+      --brown-light: #493024;
+      --bronze: #b18a61;
+      --gold: #d0ae82;
+      --cream: #e9dfd2;
+      --muted: #a99a8d;
+      --line: rgba(218, 193, 164, .18);
+
+      --serif: "Cormorant Garamond", serif;
+      --sans: "DM Sans", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    ::selection {
+      background: var(--bronze);
+      color: var(--black);
+    }
+
+    /* ===================================
+       02. PRELOADER
+    =================================== */
+
+    .preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+
+    .preloader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .preloader-name {
+      font-family: var(--serif);
+      font-size: 55px;
+      letter-spacing: 12px;
+      color: var(--gold);
+    }
+
+    .preloader-line {
+      width: 100px;
+      height: 1px;
+      background: var(--brown-light);
+      margin-top: 20px;
+      overflow: hidden;
+    }
+
+    .preloader-line::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--gold);
+      animation: loading 1.2s ease-in-out infinite;
+    }
+
+    @keyframes loading {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    /* ===================================
+       03. NAVIGATION
+    =================================== */
+
+    .navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: 100px;
+      padding: 0 7%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a,
+    .nav-action {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ded2c5;
+      transition: color .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-action:hover {
+      color: var(--gold);
+    }
+
+    .logo {
+      text-align: center;
+    }
+
+    .logo h1 {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: 8px;
+      color: var(--gold);
+    }
+
+    .logo span {
+      font-size: 7px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-action {
+      border: 1px solid rgba(208,174,130,.6);
+      background: transparent;
+      padding: 13px 20px;
+      color: var(--gold);
+    }
+
+    .nav-action:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      font-size: 26px;
+    }
+
+    /* ===================================
+       04. HERO
+    =================================== */
+
+    .hero {
+      min-height: 820px;
+      height: 100vh;
+      max-height: 1050px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #17100c;
+    }
+
+    .hero-background {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-background img {
+      height: 100%;
+      object-position: center;
+      opacity: .55;
+      animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.09); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(12,9,7,.96) 0%, rgba(12,9,7,.72) 48%, rgba(12,9,7,.22) 100%),
+        linear-gradient(0deg, rgba(12,9,7,.8), transparent 40%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 140px 10% 80px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 45px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(80px, 12vw, 165px);
+      line-height: .78;
+      letter-spacing: -4px;
+      max-width: 900px;
+    }
+
+    .hero h2 em {
+      display: block;
+      color: var(--gold);
+      font-weight: 400;
+      margin-left: 110px;
+    }
+
+    .hero-bottom {
+      margin-top: 50px;
+      display: flex;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .hero-bottom p {
+      max-width: 270px;
+      color: #c2b3a6;
+      font-size: 11px;
+      line-height: 2;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      padding: 18px 26px;
+      background: var(--bronze);
+      color: var(--black);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border: 1px solid var(--bronze);
+      transition: .35s;
+    }
+
+    .primary-btn:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .hero-side-note {
+      position: absolute;
+      right: 6%;
+      bottom: 11%;
+      writing-mode: vertical-rl;
+      font-size: 8px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #d0b99e;
+      z-index: 3;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 35px;
+      left: 10%;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 8px;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 50px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* ===================================
+       05. BRAND STATEMENT
+    =================================== */
+
+    .statement {
+      padding: 145px 12%;
+      background: var(--black);
+      text-align: center;
+    }
+
+    .statement .eyebrow {
+      justify-content: center;
+    }
+
+    .statement h2 {
+      font-family: var(--serif);
+      font-size: clamp(45px, 7vw, 90px);
+      font-weight: 400;
+      line-height: 1.08;
+    }
+
+    .statement h2 em {
+      color: var(--gold);
+    }
+
+    .statement p {
+      max-width: 520px;
+      margin: 28px auto 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 2.2;
+    }
+
+    /* ===================================
+       06. SIGNATURE EXPERIENCE
+    =================================== */
+
+    .signature {
+      padding: 50px 7% 140px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .signature-image {
+      height: 650px;
+      position: relative;
+    }
+
+    .signature-image img {
+      height: 100%;
+      filter: brightness(.8);
+    }
+
+    .image-caption {
+      position: absolute;
+      bottom: 25px;
+      left: 25px;
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .signature-content {
+      padding-right: 5%;
+    }
+
+    .section-number {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 25px;
+    }
+
+    .signature-content h2 {
+      font-family: var(--serif);
+      font-size: clamp(50px, 6vw, 80px);
+      font-weight: 400;
+      line-height: .98;
+      margin-bottom: 28px;
+    }
+
+    .signature-content h2 em {
+      color: var(--gold);
+    }
+
+    .signature-content p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 2.2;
+      max-width: 410px;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 35px;
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 10px;
+    }
+
+    /* ===================================
+       07. MENU
+    =================================== */
+
+    .menu-section {
+      background: var(--black-soft);
+      padding: 120px 8%;
+    }
+
+    .menu-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 60px;
+    }
+
+    .menu-heading h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(60px, 8vw, 105px);
+      line-height: .85;
+    }
+
+    .menu-heading h2 em {
+      color: var(--gold);
+    }
+
+    .menu-heading p {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 2;
+      max-width: 230px;
+    }
+
+    .menu-tabs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 45px;
+    }
+
+    .menu-tab {
+      padding: 12px 20px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: transparent;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: .3s;
+    }
+
+    .menu-tab.active,
+    .menu-tab:hover {
+      background: var(--bronze);
+      border-color: var(--bronze);
+      color: var(--black);
+    }
+
+    .menu-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      align-items: center;
+      gap: 20px;
+      padding: 27px 10px;
+      border-bottom: 1px solid var(--line);
+      transition: background .3s, padding .3s;
+    }
+
+    .menu-item:hover {
+      background: rgba(177,138,97,.07);
+      padding-left: 20px;
+    }
+
+    .menu-item[hidden] {
+      display: none;
+    }
+
+    .menu-number {
+      font-family: var(--serif);
+      color: var(--bronze);
+      font-size: 20px;
+    }
+
+    .menu-info h3 {
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .menu-info p {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .menu-price {
+      text-align: right;
+    }
+
+    .menu-price strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+    }
+
+    .menu-price button {
+      margin-top: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--muted);
+      padding-bottom: 4px;
+    }
+
+    /* ===================================
+       08. FEATURED DRINK
+    =================================== */
+
+    .featured {
+      padding: 130px 7%;
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 8%;
+      align-items: center;
+    }
+
+    .featured-content h2 {
+      font-family: var(--serif);
+      font-size: clamp(55px, 7vw, 95px);
+      font-weight: 400;
+      line-height: .9;
+    }
+
+    .featured-content h2 em {
+      color: var(--gold);
+    }
+
+    .featured-content p {
+      margin-top: 30px;
+      max-width: 370px;
+      font-size: 11px;
+      line-height: 2.2;
+      color: var(--muted);
+    }
+
+    .featured-image {
+      height: 620px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-image img {
+      height: 100%;
+      transition: transform 1s ease;
+      filter: brightness(.85);
+    }
+
+    .featured-image:hover img {
+      transform: scale(1.06);
+    }
+
+    .featured-tag {
+      position: absolute;
+      top: 25px;
+      left: 25px;
+      padding: 13px 18px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ===================================
+       09. INTERIOR GALLERY
+    =================================== */
+
+    .gallery-section {
+      padding: 120px 7%;
+      background: #1c1511;
+    }
+
+    .gallery-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 55px;
+    }
+
+    .gallery-heading h2 {
+      font-family: var(--serif);
+      font-size: clamp(50px, 7vw, 85px);
+      font-weight: 400;
+      line-height: .95;
+    }
+
+    .gallery-heading h2 em {
+      color: var(--gold);
+    }
+
+    .gallery-heading p {
+      max-width: 200px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 2;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .gallery-item:nth-child(2) {
+      margin-top: 85px;
+    }
+
+    .gallery-item:nth-child(3) {
+      margin-top: 35px;
+    }
+
+    .gallery-item img {
+      height: 400px;
+      filter: brightness(.78);
+      transition: transform .8s, filter .8s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+      filter: brightness(1);
+    }
+
+    .gallery-item:nth-child(2) img {
+      height: 310px;
+    }
+
+    .gallery-item:nth-child(3) img {
+      height: 370px;
+    }
+
+    /* ===================================
+       10. RESERVATION
+    =================================== */
+
+    .reservation {
+      padding: 150px 8%;
+      text-align: center;
+      position: relative;
+      background:
+        linear-gradient(rgba(16,13,11,.83), rgba(16,13,11,.91)),
+        url("https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1800&q=85") center/cover fixed;
+    }
+
+    .reservation h2 {
+      font-family: var(--serif);
+      font-size: clamp(65px, 10vw, 125px);
+      font-weight: 400;
+      line-height: .9;
+    }
+
+    .reservation h2 em {
+      color: var(--gold);
+    }
+
+    .reservation p {
+      max-width: 420px;
+      margin: 30px auto;
+      color: #c2b3a6;
+      font-size: 11px;
+      line-height: 2;
+    }
+
+    /* ===================================
+       11. LOCATION
+    =================================== */
+
+    .location {
+      padding: 120px 8%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9%;
+      align-items: center;
+    }
+
+    .location-content h2 {
+      font-family: var(--serif);
+      font-size: clamp(55px, 7vw, 85px);
+      font-weight: 400;
+      line-height: .9;
+    }
+
+    .location-content h2 em {
+      color: var(--gold);
+    }
+
+    .location-content > p {
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 2;
+    }
+
+    .location-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .location-details h3 {
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .location-details p {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 2;
+    }
+
+    .location-image {
+      height: 490px;
+    }
+
+    .location-image img {
+      height: 100%;
+      filter: brightness(.78);
+    }
+
+    /* ===================================
+       12. FOOTER
+    =================================== */
+
+    footer {
+      background: #0b0908;
+      padding: 70px 8% 25px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 65px;
+    }
+
+    .footer-brand h2 {
+      font-family: var(--serif);
+      font-size: 47px;
+      font-weight: 500;
+      letter-spacing: 7px;
+      color: var(--gold);
+    }
+
+    .footer-brand p {
+      margin-top: 15px;
+      max-width: 220px;
+      font-size: 10px;
+      line-height: 2;
+      color: var(--muted);
+    }
+
+    .footer-column h3 {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .footer-column a,
+    .footer-column p {
+      display: block;
+      margin-bottom: 13px;
+      font-size: 10px;
+      color: var(--muted);
+      transition: color .3s;
+    }
+
+    .footer-column a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      color: #766b62;
+      font-size: 9px;
+    }
+
+    /* ===================================
+       13. CART DRAWER
+    =================================== */
+
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.7);
+      z-index: 90;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+    }
+
+    .cart-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: min(430px, 100%);
+      background: #1c1511;
+      z-index: 100;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .4s ease;
+    }
+
+    .cart-drawer.show {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-header h2 {
+      font-family: var(--serif);
+      font-size: 35px;
+      font-weight: 400;
+    }
+
+    .cart-close {
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      font-size: 27px;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 0;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+    }
+
+    .cart-row small {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+    }
+
+    .cart-row button {
+      display: block;
+      margin-top: 8px;
+      border: none;
+      background: transparent;
+      color: var(--gold);
+      font-size: 9px;
+      text-decoration: underline;
+    }
+
+    .cart-footer {
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 17px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 9px;
+      transition: .3s;
+    }
+
+    .checkout-btn:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    /* ===================================
+       14. LIGHTBOX
+    =================================== */
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.95);
+      z-index: 150;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 35px;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+    }
+
+    .lightbox.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      width: auto;
+      max-width: 90%;
+      max-height: 85vh;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 35px;
+    }
+
+    /* ===================================
+       15. REVEAL ANIMATION
+    =================================== */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===================================
+       16. TABLET
+    =================================== */
+
+    @media (max-width: 900px) {
+
+      .navbar {
+        padding: 0 5%;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 8px;
+      }
+
+      .hero h2 {
+        font-size: 110px;
+      }
+
+      .signature {
+        gap: 45px;
+      }
+
+      .signature-image {
+        height: 500px;
+      }
+
+      .featured-image {
+        height: 480px;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+      }
+
+    }
+
+    /* ===================================
+       17. MOBILE
+    =================================== */
+
+    @media (max-width: 600px) {
+
+      .navbar {
+        height: 80px;
+        grid-template-columns: 40px 1fr 80px;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .logo h1 {
+        font-size: 27px;
+        letter-spacing: 6px;
+      }
+
+      .logo span {
+        font-size: 6px;
+        letter-spacing: 2px;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        padding: 25px 7%;
+        background: #17100c;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .navbar.menu-open .nav-links {
+        display: flex;
+      }
+
+      .nav-right {
+        gap: 0;
+      }
+
+      .nav-right .nav-action {
+        padding: 10px;
+        font-size: 7px;
+      }
+
+      .hero {
+        min-height: 740px;
+        height: 100svh;
+      }
+
+      .hero-content {
+        padding: 140px 7% 90px;
+      }
+
+      .hero h2 {
+        font-size: clamp(78px, 19vw, 110px);
+        letter-spacing: -3px;
+      }
+
+      .hero h2 em {
+        margin-left: 30px;
+      }
+
+      .hero-bottom {
+        display: block;
+        margin-top: 40px;
+      }
+
+      .hero-bottom p {
+        margin-bottom: 25px;
+      }
+
+      .hero-side-note {
+        right: 4%;
+        font-size: 7px;
+      }
+
+      .statement {
+        padding: 100px 7%;
+      }
+
+      .signature {
+        padding: 30px 7% 100px;
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .signature-image {
+        height: 420px;
+      }
+
+      .signature-content h2 {
+        font-size: 65px;
+      }
+
+      .menu-section {
+        padding: 90px 6%;
+      }
+
+      .menu-heading {
+        display: block;
+      }
+
+      .menu-heading h2 {
+        font-size: 78px;
+        margin-bottom: 25px;
+      }
+
+      .menu-item {
+        grid-template-columns: 30px 1fr auto;
+        gap: 10px;
+        padding: 22px 0;
+      }
+
+      .menu-info h3 {
+        font-size: 23px;
+      }
+
+      .menu-info p {
+        font-size: 8px;
+      }
+
+      .featured {
+        padding: 90px 7%;
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .featured-image {
+        height: 420px;
+      }
+
+      .gallery-section {
+        padding: 90px 6%;
+      }
+
+      .gallery-heading {
+        display: block;
+      }
+
+      .gallery-heading h2 {
+        margin-bottom: 20px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .gallery-item:nth-child(2) {
+        margin-top: 45px;
+      }
+
+      .gallery-item:nth-child(3) {
+        grid-column: 1 / -1;
+        margin: 10px 20px 0;
+      }
+
+      .gallery-item img,
+      .gallery-item:nth-child(2) img,
+      .gallery-item:nth-child(3) img {
+        height: 270px;
+      }
+
+      .reservation {
+        padding: 120px 7%;
+        background-attachment: scroll;
+      }
+
+      .location {
+        padding: 90px 7%;
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .location-image {
+        height: 350px;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .cart-drawer {
+        padding: 25px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-name">VELMOT</div>
+    <div class="preloader-line"></div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="navbar" id="navbar">
+
+    <button class="mobile-toggle" id="mobileToggle"
+      aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+    <nav class="nav-links">
+      <a href="#story">Our Story</a>
+      <a href="#menu">The Menu</a>
+      <a href="#gallery">The Space</a>
+      <a href="#location">Visit Us</a>
+    </nav>
+
+    <a href="#" class="logo">
+      <h1>VELMOT</h1>
+      <span>THE ART OF COFFEE</span>
+    </a>
+
+    <div class="nav-right">
+      <button class="nav-action" id="openCart">
+        Order <span id="cartCount">0</span>
+      </button>
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <div class="hero-background">
+        <img
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2000&q=90"
+          alt="Luxury coffee preparation">
+      </div>
+
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+
+        <div class="eyebrow">A refined coffee experience</div>
+
+        <h2>
+          Beyond
+          <em>ordinary.</em>
+        </h2>
+
+        <div class="hero-bottom">
+
+          <p>
+            An intimate destination for exceptional coffee,
+            crafted flavours and moments worth remembering.
+          </p>
+
+          <a href="#menu" class="primary-btn">
+            Discover Our Menu <span>↗</span>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="hero-side-note">
+        Crafted with intention · Est. 2026
+      </div>
+
+      <div class="hero-scroll">
+        <span class="scroll-line"></span>
+        Scroll to discover
+      </div>
+
+    </section>
+
+    <!-- BRAND STATEMENT -->
+    <section class="statement reveal" id="story">
+
+      <div class="eyebrow">The philosophy of Velmot</div>
+
+      <h2>
+        Not simply coffee.<br>
+        <em>A moment of distinction.</em>
+      </h2>
+
+      <p>
+        We believe exceptional coffee is more than a drink.
+        It is an expression of craftsmanship, atmosphere and attention
+        to every little detail. Every cup tells a story worth slowing down for.
+      </p>
+
+    </section>
+
+    <!-- SIGNATURE EXPERIENCE -->
+    <section class="signature reveal">
+
+      <div class="signature-image">
+        <img
+          src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=90"
+          alt="Barista making specialty coffee">
+
+        <div class="image-caption">
+          The craft behind every cup
+        </div>
+      </div>
+
+      <div class="signature-content">
+
+        <div class="section-number">01 — THE CRAFT</div>
+
+        <h2>
+          Every detail.<br>
+          Every <em>moment.</em>
+        </h2>
+
+        <p>
+          From carefully selected coffee beans to the final pour,
+          our approach is guided by quality and precision.
+          We work with thoughtfully sourced ingredients and
+          prepare every cup with care.
+        </p>
+
+        <a href="#menu" class="text-link">Explore our selection ↗</a>
+
+      </div>
+
+    </section>
+
+    <!-- MENU -->
+    <section class="menu-section" id="menu">
+
+      <div class="menu-heading reveal">
+
+        <div>
+          <div class="section-number">02 — THE COLLECTION</div>
+          <h2>Our <em>menu.</em></h2>
+        </div>
+
+        <p>
+          A curated selection of signature coffee,
+          refreshing creations and handcrafted desserts.
+        </p>
+
+      </div>
+
+      <div class="menu-tabs">
+
+        <button class="menu-tab active" data-filter="all">All Selection</button>
+        <button class="menu-tab" data-filter="coffee">Coffee</button>
+        <button class="menu-tab" data-filter="noncoffee">Non Coffee</button>
+        <button class="menu-tab" data-filter="dessert">Desserts</button>
+
+      </div>
+
+      <div class="menu-list">
+
+        <article class="menu-item" data-category="coffee">
+          <span class="menu-number">01</span>
+          <div class="menu-info">
+            <h3>Velmot Signature Latte</h3>
+            <p>Double espresso · Silky milk · House blend</p>
+          </div>
+          <div class="menu-price">
+            <strong>$5.50</strong>
+            <button data-name="Velmot Signature Latte" data-price="5.50">Add to order +</button>
+          </div>
+        </article>
+
+        <article class="menu-item" data-category="coffee">
+          <span class="menu-number">02</span>
+          <div class="menu-info">
+            <h3>Midnight Americano</h3>
+            <p>Single origin espresso · Filtered water</p>
+          </div>
+          <div class="menu-price">
+            <strong>$4.50</strong>
+            <button data-name="Midnight Americano" data-price="4.50">Add to order +</button>
+          </div>
+        </article>
+
+        <article class="menu-item" data-category="coffee">
+          <span class="menu-number">03</span>
+          <div class="menu-info">
+            <h3>Brown Butter Cappuccino</h3>
+            <p>Espresso · Brown butter · Milk foam</p>
+          </div>
+          <div class="menu-price">
+            <strong>$5.75</strong>
+            <button data-name="Brown Butter Cappuccino" data-price="5.75">Add to order +</button>
+          </div>
+        </article>
+
+        <article class="menu-item" data-category="noncoffee">
+          <span class="menu-number">04</span>
+          <div class="menu-info">
+            <h3>Royal Matcha</h3>
+            <p>Premium matcha · Fresh milk</p>
+          </div>
+          <div class="menu-price">
+            <strong>$6.00</strong>
+            <button data-name="Royal Matcha" data-price="6.00">Add to order +</button>
+          </div>
+        </article>
+
+        <article class="menu-item" data-category="noncoffee">
+          <span class="menu-number">05</span>
+          <div class="menu-info">
+            <h3>Dark Chocolate Velvet</h3>
+            <p>Dark chocolate · Fresh cream</p>
+          </div>
+          <div class="menu-price">
+            <strong>$5.50</strong>
+            <button data-name="Dark Chocolate Velvet" data-price="5.50">Add to order +</button>
+          </div>
+        </article>
+
+        <article class="menu-item" data-category="dessert">
+          <span class="menu-number">06</span>
+          <div class="menu-info">
+            <h3>Midnight Tiramisu</h3>
+            <p>Mascarpone · Espresso · Cocoa</p>
+          </div>
+          <div class="menu-price">
+            <strong>$6.50</strong>
+            <button data-name="Midnight Tiramisu" data-price="6.50">Add to order +</button>
+          </div>
+        </article>
+
+        <article class="menu-item" data-category="dessert">
+          <span class="menu-number">07</span>
+          <div class="menu-info">
+            <h3>Belgian Chocolate Cake</h3>
+            <p>Belgian chocolate · Soft ganache</p>
+          </div>
+          <div class="menu-price">
+            <strong>$6.00</strong>
+            <button data-name="Belgian Chocolate Cake" data-price="6.00">Add to order +</button>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- FEATURED DRINK -->
+    <section class="featured reveal">
+
+      <div class="featured-content">
+
+        <div class="section-number">03 — THE SIGNATURE</div>
+
+        <h2>
+          A taste of<br>
+          <em>something rare.</em>
+        </h2>
+
+        <p>
+          Discover our signature coffee experience.
+          Rich, balanced and thoughtfully crafted to create
+          a distinctive flavour in every sip.
+        </p>
+
+        <a href="#menu" class="text-link">Find your favourite ↗</a>
+
+      </div>
+
+      <div class="featured-image">
+
+        <img
+          src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1400&q=90"
+          alt="Premium coffee drink">
+
+        <span class="featured-tag">Velmot Signature Collection</span>
+
+      </div>
+
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-section" id="gallery">
+
+      <div class="gallery-heading reveal">
+
+        <div>
+          <div class="section-number">04 — THE ATMOSPHERE</div>
+          <h2>Inside <em>Velmot.</em></h2>
+        </div>
+
+        <p>
+          Thoughtfully designed spaces,
+          warm lighting and understated elegance.
+        </p>
+
+      </div>
+
+      <div class="gallery-grid">
+
+        <div class="gallery-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85"
+            alt="Coffee house interior"
+            class="gallery-photo">
+        </div>
+
+        <div class="gallery-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=85"
+            alt="Coffee and pastry"
+            class="gallery-photo">
+        </div>
+
+        <div class="gallery-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85"
+            alt="Elegant café environment"
+            class="gallery-photo">
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RESERVATION -->
+    <section class="reservation">
+
+      <div class="section-number">05 — YOUR EXPERIENCE</div>
+
+      <h2>
+        Make time<br>
+        <em>for yourself.</em>
+      </h2>
+
+      <p>
+        Your favourite corner, a perfectly crafted cup
+        and an atmosphere made for meaningful moments.
+        We look forward to welcoming you.
+      </p>
+
+      <a href="#location" class="primary-btn">
+        Plan Your Visit <span>↗</span>
+      </a>
+
+    </section>
+
+    <!-- LOCATION -->
+    <section class="location" id="location">
+
+      <div class="location-content reveal">
+
+        <div class="section-number">06 — FIND US</div>
+
+        <h2>
+          Your next<br>
+          <em>favourite place.</em>
+        </h2>
+
+        <p>
+          Step into a more thoughtful coffee experience.
+          Visit us and discover your own little moment at Velmot.
+        </p>
+
+        <div class="location-details">
+
+          <div>
+            <h3>Our Address</h3>
+            <p>
+              Your Street Address No. 01<br>
+              Your City, Indonesia
+            </p>
+          </div>
+
+          <div>
+            <h3>Opening Hours</h3>
+            <p>
+              Monday – Sunday<br>
+              09:00 AM – 10:00 PM
+            </p>
+          </div>
+
+        </div>
+
+        <a href="https://maps.google.com/" target="_blank"
+          rel="noopener" class="text-link">
+          Get directions ↗
+        </a>
+
+      </div>
+
+      <div class="location-image reveal">
+        <img
+          src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1200&q=85"
+          alt="Velmot coffee lounge">
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <h2>VELMOT.</h2>
+        <p>
+          A refined coffee experience.
+          Crafted with intention, served with distinction.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <a href="#story">Our Story</a>
+        <a href="#menu">The Menu</a>
+        <a href="#gallery">The Space</a>
+        <a href="#location">Find Us</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Connect</h3>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a>
+        <a href="#location">Contact</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Visit</h3>
+        <p>Monday – Sunday</p>
+        <p>09:00 AM – 10:00 PM</p>
+        <p>Your City, Indonesia</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 VELMOT COFFEE. All rights reserved.</span>
+      <span>THE ART OF COFFEE.</span>
+    </div>
+
+  </footer>
+
+  <!-- CART OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="cart-drawer" id="cartDrawer">
+
+    <div class="cart-header">
+      <h2>Your Selection</h2>
+      <button class="cart-close" id="closeCart">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p style="font-size:11px;color:#a99a8d;">
+        Your selection is currently empty.
+      </p>
+    </div>
+
+    <div class="cart-footer">
+
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+
+      <button class="checkout-btn" id="checkout">
+        Complete Order via WhatsApp
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+
+    <button class="lightbox-close" id="closeLightbox">×</button>
+
+    <img src="" alt="Gallery preview" id="lightboxImage">
+
+  </div>
+
+  <script>
+    /* ===================================
+       01. CONFIGURATION
+    =================================== */
+
+    // Replace with the café's WhatsApp number.
+    // Country code included, without +.
+    const WHATSAPP_NUMBER = "6281234567890";
+
+
+    /* ===================================
+       02. PRELOADER
+    =================================== */
+
+    window.addEventListener("load", () => {
+
+      setTimeout(() => {
+        document.getElementById("preloader").classList.add("hide");
+      }, 900);
+
+    });
+
+
+    /* ===================================
+       03. MOBILE NAVIGATION
+    =================================== */
+
+    const navbar = document.getElementById("navbar");
+    const mobileToggle = document.getElementById("mobileToggle");
+
+    mobileToggle.addEventListener("click", () => {
+
+      const isOpen = navbar.classList.toggle("menu-open");
+
+      mobileToggle.textContent = isOpen ? "×" : "☰";
+      mobileToggle.setAttribute("aria-expanded", String(isOpen));
+
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        navbar.classList.remove("menu-open");
+        mobileToggle.textContent = "☰";
+        mobileToggle.setAttribute("aria-expanded", "false");
+
+      });
+
+    });
+
+
+    /* ===================================
+       04. MENU FILTER
+    =================================== */
+
+    const menuTabs = document.querySelectorAll(".menu-tab");
+    const menuItems = document.querySelectorAll(".menu-item");
+
+    menuTabs.forEach(tab => {
+
+      tab.addEventListener("click", () => {
+
+        menuTabs.forEach(item => item.classList.remove("active"));
+        tab.classList.add("active");
+
+        const filter = tab.dataset.filter;
+
+        menuItems.forEach(item => {
+
+          const match =
+            filter === "all" ||
+            item.dataset.category === filter;
+
+          item.hidden = !match;
+
+        });
+
+      });
+
+    });
+
+
+    /* ===================================
+       05. CART SYSTEM
+    =================================== */
+
+    let cart = [];
+
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartCount = document.getElementById("cartCount");
+
+
+    function formatUSD(value) {
+
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(value);
+
+    }
+
+
+    function updateCart() {
+
+      const quantity = cart.reduce(
+        (sum, item) => sum + item.quantity, 0
+      );
+
+      const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+      );
+
+      cartCount.textContent = quantity;
+      cartTotal.textContent = formatUSD(total);
+
+      if (!cart.length) {
+
+        cartItems.innerHTML = `
+          <p style="font-size:11px;color:#a99a8d;">
+            Your selection is currently empty.
+          </p>
+        `;
+
+        return;
+
+      }
+
+      cartItems.innerHTML = cart.map((item, index) => `
+
+        <div class="cart-row">
+
+          <div>
+            <strong>${item.name}</strong>
+            <small>${formatUSD(item.price)} × ${item.quantity}</small>
+            <button data-remove="${index}">Remove item</button>
+          </div>
+
+          <strong>${formatUSD(item.price * item.quantity)}</strong>
+
+        </div>
+
+      `).join("");
+
+    }
+
+
+    function addToCart(name, price) {
+
+      const existing = cart.find(item => item.name === name);
+
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({
+          name,
+          price,
+          quantity: 1
+        });
+      }
+
+      updateCart();
+      openCart();
+
+    }
+
+
+    function removeFromCart(index) {
+
+      cart.splice(index, 1);
+      updateCart();
+
+    }
+
+
+    document.querySelectorAll(".menu-price button").forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        addToCart(
+          button.dataset.name,
+          Number(button.dataset.price)
+        );
+
+      });
+
+    });
+
+
+    cartItems.addEventListener("click", event => {
+
+      const button = event.target.closest("[data-remove]");
+
+      if (!button) return;
+
+      removeFromCart(Number(button.dataset.remove));
+
+    });
+
+
+    /* ===================================
+       06. OPEN AND CLOSE CART
+    =================================== */
+
+    function openCart() {
+
+      cartDrawer.classList.add("show");
+      cartOverlay.classList.add("show");
+      document.body.classList.add("locked");
+
+    }
+
+
+    function closeCart() {
+
+      cartDrawer.classList.remove("show");
+      cartOverlay.classList.remove("show");
+      document.body.classList.remove("locked");
+
+    }
+
+
+    document.getElementById("openCart")
+      .addEventListener("click", openCart);
+
+    document.getElementById("closeCart")
+      .addEventListener("click", closeCart);
+
+    cartOverlay.addEventListener("click", closeCart);
+
+
+    /* ===================================
+       07. WHATSAPP CHECKOUT
+    =================================== */
+
+    document.getElementById("checkout")
+      .addEventListener("click", () => {
+
+        if (!cart.length) {
+          alert("Please select a menu item first.");
+          return;
+        }
+
+        if (!/^\d{8,15}$/.test(WHATSAPP_NUMBER)) {
+          alert("Please configure a valid WhatsApp number.");
+          return;
+        }
+
+        const total = cart.reduce(
+          (sum, item) => sum + item.price * item.quantity, 0
+        );
+
+        let message =
+          "Hello VELMOT! I would like to place an order:\n\n";
+
+        cart.forEach(item => {
+
+          message +=
+            `- ${item.name} x${item.quantity}: ` +
+            `${formatUSD(item.price * item.quantity)}\n`;
+
+        });
+
+        message += `\nTotal: ${formatUSD(total)}`;
+        message += "\n\nThank you!";
+
+        const url =
+          `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+        window.open(url, "_blank", "noopener");
+
+      });
+
+
+    /* ===================================
+       08. GALLERY LIGHTBOX
+    =================================== */
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+
+    document.querySelectorAll(".gallery-photo").forEach(image => {
+
+      image.addEventListener("click", () => {
+
+        lightboxImage.src = image.src;
+        lightbox.classList.add("show");
+        document.body.classList.add("locked");
+
+      });
+
+    });
+
+
+    function closeLightbox() {
+
+      lightbox.classList.remove("show");
+      document.body.classList.remove("locked");
+
+    }
+
+
+    document.getElementById("closeLightbox")
+      .addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", event => {
+
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+
+    });
+
+
+    /* ===================================
+       09. SCROLL REVEAL
+    =================================== */
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+
+      const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+
+          }
+
+        });
+
+      }, {
+        threshold: 0.12
+      });
+
+      revealElements.forEach(element => observer.observe(element));
+
+    } else {
+
+      revealElements.forEach(element => {
+        element.classList.add("visible");
+      });
+
+    }
+
+
+    /* ===================================
+       10. ESCAPE KEY
+    =================================== */
+
+    document.addEventListener("keydown", event => {
+
+      if (event.key === "Escape") {
+        closeCart();
+        closeLightbox();
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

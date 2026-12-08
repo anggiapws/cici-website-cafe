@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d0b">
+<title>VELVET NOIR — The Modern Coffee Atelier</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:#100d0b;
+  --dark:#17120f;
+  --brown:#2b1d16;
+  --brown2:#493326;
+  --bronze:#a9825c;
+  --gold:#d1b18a;
+  --cream:#eee4d8;
+  --muted:#9d8c7d;
+  --line:rgba(209,177,138,.2);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'DM Sans',sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--black);color:var(--cream);font-family:var(--sans);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+img{width:100%;display:block;object-fit:cover}
+::selection{background:var(--gold);color:var(--black)}
+
+.cursor{
+  position:fixed;width:12px;height:12px;background:var(--gold);
+  border-radius:50%;pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);mix-blend-mode:difference;
+}
+.cursor-ring{
+  position:fixed;width:38px;height:38px;border:1px solid var(--gold);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);transition:width .25s,height .25s;
+}
+
+.preloader{
+  position:fixed;inset:0;background:var(--black);z-index:9999;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  transition:opacity .8s,visibility .8s;
+}
+.preloader.hide{opacity:0;visibility:hidden}
+.preloader h1{
+  font-family:var(--serif);font-size:clamp(40px,8vw,85px);
+  font-weight:300;letter-spacing:15px;color:var(--gold);
+}
+.preloader p{font-size:8px;letter-spacing:5px;color:var(--muted);margin-top:10px}
+.loader-line{width:130px;height:1px;background:#392a20;margin-top:35px;overflow:hidden}
+.loader-line:after{
+  content:"";display:block;width:100%;height:100%;
+  background:var(--gold);animation:load 1.5s ease infinite;
+}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+/* NAVIGATION */
+.nav{
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  padding:27px 6%;display:flex;align-items:center;
+  justify-content:space-between;transition:.4s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(16,13,11,.94);backdrop-filter:blur(15px);
+  border-color:var(--line);padding-top:18px;padding-bottom:18px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:35px;height:35px;border:1px solid var(--gold);
+  display:grid;place-items:center;font-family:var(--serif);
+  font-size:23px;color:var(--gold);transform:rotate(45deg);
+}
+.brand-mark span{transform:rotate(-45deg)}
+.brand-name{font-family:var(--serif);font-size:23px;letter-spacing:4px}
+.brand-name small{
+  display:block;font-family:var(--sans);font-size:7px;
+  letter-spacing:3px;color:var(--muted);margin-top:2px;
+}
+.nav-links{display:flex;gap:28px}
+.nav-links a{
+  font-size:8px;letter-spacing:2px;text-transform:uppercase;
+  color:#c7b7a8;transition:.3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:25px}
+.nav-contact{
+  border:1px solid var(--gold);padding:12px 20px;color:var(--gold);
+  font-size:8px;letter-spacing:2px;text-transform:uppercase;transition:.3s;
+}
+.nav-contact:hover{background:var(--gold);color:var(--black)}
+.menu-toggle{display:none;background:none;border:0;color:var(--gold);font-size:25px}
+
+/* HERO */
+.hero{
+  min-height:900px;height:100vh;max-height:1100px;
+  position:relative;overflow:hidden;display:flex;align-items:center;
+  background:var(--dark);
+}
+.hero-image{position:absolute;right:0;top:0;width:62%;height:100%;overflow:hidden}
+.hero-image img{
+  height:100%;opacity:.68;
+  animation:heroZoom 14s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+.hero-image:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--black),transparent 60%),
+  linear-gradient(0deg,var(--black),transparent 45%);
+}
+.hero-content{position:relative;z-index:2;padding:130px 8%;width:100%;pointer-events:none}
+.hero-content a{pointer-events:auto}
+.kicker{
+  display:flex;align-items:center;gap:14px;color:var(--gold);
+  font-size:8px;letter-spacing:4px;text-transform:uppercase;margin-bottom:32px;
+}
+.kicker:before{content:"";width:45px;height:1px;background:var(--gold)}
+.hero h1{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(95px,15vw,205px);line-height:.72;letter-spacing:-7px;
+}
+.hero h1 span{display:block;color:var(--gold);font-style:italic;margin-left:13vw}
+.hero-description{
+  margin-top:55px;margin-left:5px;max-width:350px;
+  color:#c0b1a3;font-size:11px;line-height:2.2;
+}
+.hero-buttons{display:flex;align-items:center;gap:30px;margin-top:35px}
+.btn{
+  display:inline-flex;align-items:center;gap:25px;
+  background:var(--gold);color:var(--black);padding:17px 24px;
+  font-size:8px;letter-spacing:2px;text-transform:uppercase;
+  border:1px solid var(--gold);transition:.35s;
+}
+.btn:hover{background:transparent;color:var(--gold)}
+.text-btn{
+  font-size:8px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--cream);border-bottom:1px solid var(--bronze);padding-bottom:8px;
+}
+.hero-index{
+  position:absolute;right:6%;bottom:13%;z-index:3;
+  display:flex;align-items:center;gap:15px;
+  font-size:8px;letter-spacing:3px;color:var(--gold);
+}
+.hero-index:before{content:"";width:55px;height:1px;background:var(--gold)}
+.hero-vertical{
+  position:absolute;right:3%;top:40%;writing-mode:vertical-rl;
+  font-size:7px;letter-spacing:4px;color:var(--muted);
+}
+
+/* INTRO */
+.intro{
+  padding:170px 12%;position:relative;
+  display:grid;grid-template-columns:1fr 2fr;gap:80px;background:var(--black);
+}
+.intro-label{font-size:8px;letter-spacing:3px;color:var(--gold);padding-top:15px}
+.intro-main h2{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(48px,7vw,95px);line-height:1.02;
+}
+.intro-main h2 em{color:var(--gold)}
+.intro-main p{
+  margin-top:35px;max-width:460px;color:var(--muted);
+  font-size:11px;line-height:2.3;
+}
+
+/* STATEMENT */
+.statement{
+  min-height:600px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:100px 8%;
+}
+.statement-bg{position:absolute;inset:0}
+.statement-bg img{height:100%;opacity:.28;filter:grayscale(30%)}
+.statement-bg:after{content:"";position:absolute;inset:0;background:rgba(16,13,11,.62)}
+.statement-content{position:relative;z-index:2}
+.statement-content span{font-size:8px;letter-spacing:5px;color:var(--gold)}
+.statement-content h2{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(55px,9vw,125px);line-height:.95;margin-top:30px;
+}
+.statement-content h2 em{color:var(--gold)}
+.statement-content p{
+  color:#c5b6a8;font-size:10px;line-height:2.2;
+  max-width:420px;margin:30px auto 0;
+}
+
+/* COLLECTION */
+.collection{padding:130px 7%;background:var(--dark)}
+.section-top{
+  display:flex;justify-content:space-between;align-items:end;margin-bottom:70px;
+}
+.section-top h2{
+  font-family:var(--serif);font-size:clamp(65px,9vw,115px);
+  font-weight:300;line-height:.8;
+}
+.section-top h2 em{color:var(--gold)}
+.section-top p{font-size:10px;color:var(--muted);line-height:2;max-width:230px}
+.collection-grid{
+  display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:22px;align-items:start;
+}
+.product-card{position:relative}
+.product-card:nth-child(2){margin-top:100px}
+.product-card:nth-child(3){margin-top:35px}
+.product-image{height:470px;overflow:hidden;position:relative}
+.product-image img{height:100%;transition:transform .8s;filter:brightness(.82)}
+.product-card:hover img{transform:scale(1.07);filter:brightness(1)}
+.product-number{
+  position:absolute;top:17px;left:17px;color:var(--gold);
+  font-size:9px;letter-spacing:2px;
+}
+.product-info{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 0;border-bottom:1px solid var(--line);
+}
+.product-info h3{font-family:var(--serif);font-size:27px;font-weight:400}
+.product-info p{font-size:10px;color:var(--gold)}
+.product-description{font-size:9px;color:var(--muted);margin-top:12px;line-height:1.8}
+.collection-bottom{display:flex;justify-content:center;margin-top:70px}
+
+/* FULL MENU */
+.menu-section{padding:140px 8%;background:var(--black)}
+.menu-heading{
+  display:flex;justify-content:space-between;align-items:end;margin-bottom:65px;
+}
+.menu-heading h2{
+  font-family:var(--serif);font-size:clamp(65px,9vw,115px);
+  font-weight:300;line-height:.85;
+}
+.menu-heading h2 em{color:var(--gold)}
+.menu-heading p{max-width:260px;font-size:10px;line-height:2;color:var(--muted)}
+.menu-filters{
+  display:flex;gap:30px;border-bottom:1px solid var(--line);margin-bottom:25px;
+}
+.menu-filter{
+  padding:15px 0;color:var(--muted);background:none;border:none;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;position:relative;
+}
+.menu-filter.active,.menu-filter:hover{color:var(--gold)}
+.menu-filter.active:after{
+  content:"";position:absolute;left:0;bottom:-1px;
+  width:100%;height:1px;background:var(--gold);
+}
+.menu-list{
+  display:grid;grid-template-columns:1fr 1fr;column-gap:65px;
+}
+.menu-entry{
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:27px 0;border-bottom:1px solid var(--line);
+  animation:menuAppear .45s ease both;
+}
+@keyframes menuAppear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.menu-entry h3{font-family:var(--serif);font-size:27px;font-weight:400}
+.menu-entry p{font-size:9px;color:var(--muted);line-height:1.8;margin-top:6px}
+.menu-entry strong{
+  font-family:var(--serif);font-size:23px;color:var(--gold);
+  font-weight:400;white-space:nowrap;
+}
+.menu-order-note{text-align:center;color:var(--muted);font-size:9px;line-height:2;margin-top:50px}
+
+/* EXPERIENCE */
+.experience{
+  padding:140px 8%;display:grid;grid-template-columns:1fr 1fr;
+  gap:100px;align-items:center;background:var(--black);
+}
+.experience-visual{position:relative;height:650px}
+.experience-visual>img{height:100%;filter:brightness(.8)}
+.experience-small{
+  position:absolute;width:45%;height:45%;right:-35px;bottom:-35px;
+  border:10px solid var(--black);
+}
+.experience-copy .kicker{margin-bottom:25px}
+.experience-copy h2{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(60px,7vw,100px);line-height:.9;
+}
+.experience-copy h2 em{color:var(--gold)}
+.experience-copy>p{
+  margin-top:30px;max-width:410px;
+  font-size:10px;line-height:2.3;color:var(--muted);
+}
+.experience-points{margin-top:35px;display:grid;gap:20px}
+.experience-point{display:flex;gap:18px;align-items:center}
+.experience-point span{font-family:var(--serif);font-size:26px;color:var(--gold)}
+.experience-point p{margin:0;color:var(--cream);font-size:9px;letter-spacing:1px}
+
+/* PROCESS */
+.process{padding:130px 8%;background:var(--brown)}
+.process-heading{text-align:center;margin-bottom:80px}
+.process-heading span{font-size:8px;letter-spacing:4px;color:var(--gold)}
+.process-heading h2{
+  font-family:var(--serif);font-size:clamp(60px,8vw,105px);
+  font-weight:300;margin-top:20px;
+}
+.process-heading h2 em{color:var(--gold)}
+.process-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.process-item{padding:40px 30px;border-right:1px solid var(--line)}
+.process-item:last-child{border:0}
+.process-item small{font-size:9px;letter-spacing:3px;color:var(--gold)}
+.process-item h3{font-family:var(--serif);font-size:38px;font-weight:400;margin:35px 0 15px}
+.process-item p{font-size:10px;color:#c2ad9c;line-height:2.2}
+
+/* JOURNAL */
+.journal{padding:140px 7%;background:var(--black)}
+.journal-heading{
+  display:flex;justify-content:space-between;align-items:end;margin-bottom:65px;
+}
+.journal-heading h2{
+  font-family:var(--serif);font-size:clamp(65px,9vw,110px);
+  font-weight:300;line-height:.85;
+}
+.journal-heading h2 em{color:var(--gold)}
+.journal-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:25px}
+.journal-image{height:290px;overflow:hidden}
+.journal-image img{height:100%;transition:.7s;filter:brightness(.8)}
+.journal-card:hover img{transform:scale(1.06);filter:brightness(1)}
+.journal-meta{
+  display:flex;gap:15px;margin-top:20px;color:var(--gold);
+  font-size:8px;letter-spacing:2px;
+}
+.journal-card h3{font-family:var(--serif);font-size:30px;font-weight:400;margin-top:12px}
+.journal-card p{font-size:10px;color:var(--muted);line-height:2;margin-top:10px}
+
+/* VISIT */
+.visit{
+  min-height:650px;position:relative;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:100px 8%;overflow:hidden;
+}
+.visit-bg{position:absolute;inset:0}
+.visit-bg img{height:100%;filter:brightness(.3)}
+.visit-content{position:relative;z-index:2}
+.visit-content span{font-size:8px;letter-spacing:5px;color:var(--gold)}
+.visit-content h2{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(70px,11vw,140px);line-height:.85;margin:30px 0;
+}
+.visit-content h2 em{color:var(--gold)}
+.visit-content p{
+  font-size:10px;line-height:2;color:#d0c2b5;
+  max-width:400px;margin:0 auto 30px;
+}
+
+/* FOOTER */
+.footer{padding:90px 7% 30px;background:#0a0807}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:45px;padding-bottom:70px;
+}
+.footer-logo{font-family:var(--serif);font-size:45px;letter-spacing:6px;color:var(--gold)}
+.footer-about p{
+  color:var(--muted);font-size:10px;line-height:2.2;
+  max-width:260px;margin-top:20px;
+}
+.footer-col h4{
+  color:var(--gold);font-size:8px;letter-spacing:3px;
+  margin-bottom:25px;text-transform:uppercase;
+}
+.footer-col a,.footer-col p{
+  display:block;font-size:10px;color:var(--muted);
+  margin-bottom:15px;transition:.3s;
+}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{
+  padding-top:25px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;
+  color:var(--muted);font-size:8px;letter-spacing:2px;
+}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
+.reveal.show{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.15s}
+.delay-2{transition-delay:.3s}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+  .nav-links{gap:17px}
+  .nav-links a{font-size:7px}
+  .collection-grid{grid-template-columns:1fr 1fr}
+  .product-card:nth-child(2),.product-card:nth-child(3){margin-top:0}
+  .experience{gap:50px}
+  .journal-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .nav{padding:20px 6%}
+  .menu-toggle{display:block}
+  .nav-links{
+    position:absolute;top:75px;left:0;width:100%;display:none;
+    flex-direction:column;background:var(--black);
+    padding:30px 7%;gap:25px;border-bottom:1px solid var(--line);
+  }
+  .nav-links.open{display:flex}
+  .nav-right{display:none}
+  .hero{min-height:750px;height:95vh}
+  .hero-image{width:100%;opacity:.75}
+  .hero-image:after{
+    background:linear-gradient(90deg,rgba(16,13,11,.8),rgba(16,13,11,.2)),
+    linear-gradient(0deg,var(--black),transparent);
+  }
+  .hero-content{padding:130px 7% 80px}
+  .hero h1{font-size:clamp(85px,20vw,135px);letter-spacing:-4px}
+  .hero h1 span{margin-left:7vw}
+  .hero-description{margin-top:40px}
+  .hero-index,.hero-vertical{display:none}
+  .intro{padding:100px 8%;grid-template-columns:1fr;gap:30px}
+  .statement{min-height:500px}
+  .collection{padding:100px 7%}
+  .section-top{display:block}
+  .section-top p{margin-top:25px}
+  .collection-grid{grid-template-columns:1fr 1fr;gap:15px}
+  .product-image{height:260px}
+  .product-info h3{font-size:21px}
+  .product-info p{font-size:9px}
+  .menu-section{padding:100px 7%}
+  .menu-heading{display:block}
+  .menu-heading p{margin-top:25px}
+  .menu-list{grid-template-columns:1fr}
+  .menu-filters{gap:20px;overflow-x:auto}
+  .menu-filter{white-space:nowrap}
+  .menu-entry h3{font-size:24px}
+  .experience{padding:100px 8%;grid-template-columns:1fr;gap:70px}
+  .experience-visual{height:450px;margin-right:20px}
+  .experience-small{right:-20px;bottom:-20px}
+  .process{padding:100px 7%}
+  .process-grid{grid-template-columns:1fr}
+  .process-item{border-right:0;border-bottom:1px solid var(--line);padding:30px 5px}
+  .process-item h3{margin:20px 0 10px}
+  .journal{padding:100px 7%}
+  .journal-heading{display:block}
+  .journal-grid{grid-template-columns:1fr}
+  .journal-image{height:300px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:35px 20px}
+  .footer-about{grid-column:span 2}
+  .footer-bottom{flex-direction:column;gap:12px}
+}
+@media(max-width:420px){
+  .collection-grid{grid-template-columns:1fr}
+  .product-image{height:380px}
+  .hero-buttons{gap:17px}
+  .btn{padding:15px 17px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+@media(max-width:800px){.cursor,.cursor-ring{display:none}}
+</style>
+</head>
+
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <h1>VELVET NOIR</h1>
+  <p>THE MODERN COFFEE ATELIER</p>
+  <div class="loader-line"></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAVIGATION -->
+<header class="nav" id="navbar">
+  <a href="#home" class="brand">
+    <div class="brand-mark"><span>V</span></div>
+    <div class="brand-name">VELVET NOIR
+      <small>COFFEE ATELIER</small>
+    </div>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#philosophy">Philosophy</a>
+    <a href="#collection">Collection</a>
+    <a href="#menu">Menu</a>
+    <a href="#craft">Our Craft</a>
+    <a href="#journal">Journal</a>
+    <a href="#visit">Visit Us</a>
+  </nav>
+
+  <div class="nav-right">
+    <a href="#visit" class="nav-contact">Discover More ↗</a>
+  </div>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=2000&q=90" alt="Premium coffee">
+  </div>
+
+  <div class="hero-content">
+    <div class="kicker">A different kind of coffee experience</div>
+    <h1>Beyond <span>Ordinary.</span></h1>
+
+    <p class="hero-description">
+      An intimate exploration of exceptional coffee,
+      thoughtful craftsmanship and the art of slowing down.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#collection" class="btn">Explore Collection <span>↗</span></a>
+      <a href="#philosophy" class="text-btn">Our Philosophy</a>
+    </div>
+  </div>
+
+  <div class="hero-index">01 — 05</div>
+  <div class="hero-vertical">CRAFTED WITH INTENTION · EST. 2026</div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="intro" id="philosophy">
+  <div class="intro-label reveal">01 / THE PHILOSOPHY</div>
+
+  <div class="intro-main reveal delay-1">
+    <h2>We believe coffee is not just a drink. <em>It is a moment.</em></h2>
+    <p>
+      In a world that never stops moving, we create a space
+      where every detail has a purpose. From carefully selected
+      beans to the final pour, every experience is made with
+      intention, patience and passion.
+    </p>
+  </div>
+</section>
+
+<!-- BRAND STATEMENT -->
+<section class="statement">
+  <div class="statement-bg">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85" alt="Coffee atmosphere">
+  </div>
+
+  <div class="statement-content reveal">
+    <span>THE BEAUTY OF SLOW LIVING</span>
+    <h2>Time tastes<br><em>different here.</em></h2>
+    <p>
+      Discover the quiet luxury of carefully made coffee.
+      An experience designed to be remembered, not rushed.
+    </p>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="section-top reveal">
+    <div>
+      <div class="kicker">02 / CURATED SELECTION</div>
+      <h2>The <em>Collection.</em></h2>
+    </div>
+    <p>
+      A selection of our signature creations,
+      carefully composed for those who appreciate
+      the finer details.
+    </p>
+  </div>
+
+  <div class="collection-grid">
+    <article class="product-card reveal">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85" alt="Espresso">
+        <span class="product-number">NO. 001</span>
+      </div>
+      <div class="product-info">
+        <h3>Velvet Espresso</h3><p>$4.50</p>
+      </div>
+      <p class="product-description">Rich, intense and beautifully balanced.</p>
+    </article>
+
+    <article class="product-card reveal delay-1">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" alt="Latte">
+        <span class="product-number">NO. 002</span>
+      </div>
+      <div class="product-info">
+        <h3>Golden Latte</h3><p>$5.50</p>
+      </div>
+      <p class="product-description">Silky milk with a delicate espresso finish.</p>
+    </article>
+
+    <article class="product-card reveal delay-2">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85" alt="Coffee">
+        <span class="product-number">NO. 003</span>
+      </div>
+      <div class="product-info">
+        <h3>Midnight Brew</h3><p>$5.00</p>
+      </div>
+      <p class="product-description">A smooth, deep and memorable character.</p>
+    </article>
+  </div>
+
+  <div class="collection-bottom">
+    <a href="#menu" class="btn">Explore Full Menu ↗</a>
+  </div>
+</section>
+
+<!-- COMPLETE MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-heading reveal">
+    <div>
+      <div class="kicker">03 / OUR COMPLETE SELECTION</div>
+      <h2>The <em>Menu.</em></h2>
+    </div>
+    <p>
+      Discover our carefully curated selection
+      of signature beverages and handcrafted desserts.
+    </p>
+  </div>
+
+  <div class="menu-filters reveal">
+    <button class="menu-filter active" data-filter="all">All Selection</button>
+    <button class="menu-filter" data-filter="coffee">Coffee</button>
+    <button class="menu-filter" data-filter="noncoffee">Non-Coffee</button>
+    <button class="menu-filter" data-filter="dessert">Desserts</button>
+  </div>
+
+  <div class="menu-list" id="menuList">
+    <article class="menu-entry" data-category="coffee">
+      <div><h3>Velvet Espresso</h3><p>Rich espresso with a deep and balanced finish.</p></div>
+      <strong>$4.50</strong>
+    </article>
+
+    <article class="menu-entry" data-category="coffee">
+      <div><h3>Golden Latte</h3><p>Espresso blended with silky steamed milk.</p></div>
+      <strong>$5.50</strong>
+    </article>
+
+    <article class="menu-entry" data-category="coffee">
+      <div><h3>Midnight Americano</h3><p>Bold espresso softened with fresh water.</p></div>
+      <strong>$4.75</strong>
+    </article>
+
+    <article class="menu-entry" data-category="coffee">
+      <div><h3>Caramel Macchiato</h3><p>Espresso, creamy milk and caramel notes.</p></div>
+      <strong>$5.75</strong>
+    </article>
+
+    <article class="menu-entry" data-category="coffee">
+      <div><h3>Mocha Noir</h3><p>Dark chocolate with rich espresso and milk.</p></div>
+      <strong>$5.90</strong>
+    </article>
+
+    <article class="menu-entry" data-category="coffee">
+      <div><h3>Cold Brew Reserve</h3><p>Slow-steeped coffee with a smooth character.</p></div>
+      <strong>$5.25</strong>
+    </article>
+
+    <article class="menu-entry" data-category="noncoffee">
+      <div><h3>Royal Matcha</h3><p>Premium matcha with delicate creamy milk.</p></div>
+      <strong>$6.00</strong>
+    </article>
+
+    <article class="menu-entry" data-category="noncoffee">
+      <div><h3>Chocolate Velvet</h3><p>Rich Belgian chocolate served chilled or warm.</p></div>
+      <strong>$5.50</strong>
+    </article>
+
+    <article class="menu-entry" data-category="noncoffee">
+      <div><h3>Vanilla Milk Cloud</h3><p>Fresh milk with delicate vanilla sweetness.</p></div>
+      <strong>$4.90</strong>
+    </article>
+
+    <article class="menu-entry" data-category="noncoffee">
+      <div><h3>Peach Iced Tea</h3><p>Refreshing tea with a delicate peach aroma.</p></div>
+      <strong>$4.50</strong>
+    </article>
+
+    <article class="menu-entry" data-category="dessert">
+      <div><h3>Midnight Tiramisu</h3><p>Classic Italian dessert with espresso layers.</p></div>
+      <strong>$6.50</strong>
+    </article>
+
+    <article class="menu-entry" data-category="dessert">
+      <div><h3>Belgian Chocolate Cake</h3><p>Decadent chocolate cake with a soft centre.</p></div>
+      <strong>$6.00</strong>
+    </article>
+
+    <article class="menu-entry" data-category="dessert">
+      <div><h3>Classic Butter Croissant</h3><p>Golden, flaky pastry baked to perfection.</p></div>
+      <strong>$4.25</strong>
+    </article>
+
+    <article class="menu-entry" data-category="dessert">
+      <div><h3>Vanilla Cheesecake</h3><p>Silky cheesecake with a buttery biscuit base.</p></div>
+      <strong>$6.25</strong>
+    </article>
+  </div>
+
+  <p class="menu-order-note">
+    All prices are displayed in USD. Menu items and prices are sample content.
+  </p>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="craft">
+  <div class="experience-visual reveal">
+    <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=1100&q=85" alt="Coffee preparation">
+    <div class="experience-small">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=600&q=85" alt="Coffee detail">
+    </div>
+  </div>
+
+  <div class="experience-copy reveal delay-1">
+    <div class="kicker">04 / OUR CRAFT</div>
+    <h2>Made with<br><em>purpose.</em></h2>
+    <p>
+      Great coffee begins long before it reaches your cup.
+      It begins with the origin, the people, the harvest,
+      and the careful process that brings every flavour to life.
+    </p>
+
+    <div class="experience-points">
+      <div class="experience-point"><span>01</span><p>Thoughtfully sourced coffee beans</p></div>
+      <div class="experience-point"><span>02</span><p>Precision in every brewing process</p></div>
+      <div class="experience-point"><span>03</span><p>Crafted fresh for every experience</p></div>
+    </div>
+
+    <a href="#visit" class="text-btn" style="display:inline-block;margin-top:35px">Discover Our World ↗</a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="process-heading reveal">
+    <span>THE ART BEHIND EVERY CUP</span>
+    <h2>Our <em>Ritual.</em></h2>
+  </div>
+
+  <div class="process-grid">
+    <article class="process-item reveal">
+      <small>01 — ORIGIN</small>
+      <h3>Selected</h3>
+      <p>
+        Every bean begins with a story.
+        We value character, quality and the origin
+        behind every carefully selected harvest.
+      </p>
+    </article>
+
+    <article class="process-item reveal delay-1">
+      <small>02 — CRAFT</small>
+      <h3>Refined</h3>
+      <p>
+        Through patience and precision,
+        our brewing process brings out the natural
+        personality of each coffee.
+      </p>
+    </article>
+
+    <article class="process-item reveal delay-2">
+      <small>03 — EXPERIENCE</small>
+      <h3>Remembered</h3>
+      <p>
+        More than a cup of coffee.
+        A thoughtful experience created
+        to become part of your day.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section class="journal" id="journal">
+  <div class="journal-heading reveal">
+    <div>
+      <div class="kicker">05 / NOTES & STORIES</div>
+      <h2>The <em>Journal.</em></h2>
+    </div>
+    <a href="#visit" class="text-btn">Explore Our World ↗</a>
+  </div>
+
+  <div class="journal-grid">
+    <article class="journal-card reveal">
+      <div class="journal-image">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=85" alt="Coffee beans">
+      </div>
+      <div class="journal-meta"><span>ORIGIN</span><span>—</span><span>5 MIN READ</span></div>
+      <h3>Where Every Bean Begins</h3>
+      <p>Exploring the character, origin and journey behind exceptional coffee.</p>
+    </article>
+
+    <article class="journal-card reveal delay-1">
+      <div class="journal-image">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Coffee brewing">
+      </div>
+      <div class="journal-meta"><span>CRAFT</span><span>—</span><span>4 MIN READ</span></div>
+      <h3>The Beauty of Brewing</h3>
+      <p>A closer look at the small details that make every cup special.</p>
+    </article>
+
+    <article class="journal-card reveal delay-2">
+      <div class="journal-image">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85" alt="Cafe interior">
+      </div>
+      <div class="journal-meta"><span>LIFESTYLE</span><span>—</span><span>3 MIN READ</span></div>
+      <h3>The Art of Slowing Down</h3>
+      <p>Finding beauty in quiet moments and everyday rituals.</p>
+    </article>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="visit-bg">
+    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85" alt="Coffee atelier">
+  </div>
+
+  <div class="visit-content reveal">
+    <span>06 / YOUR NEXT MOMENT</span>
+    <h2>Come for<br><em>the feeling.</em></h2>
+    <p>
+      Step into our world. Discover thoughtful coffee,
+      warm surroundings and a different way to experience
+      the everyday.
+    </p>
+    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="btn">
+      Make an Enquiry ↗
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-about">
+      <div class="footer-logo">VELVET NOIR</div>
+      <p>
+        A modern coffee atelier dedicated to the art
+        of exceptional coffee, thoughtful craftsmanship
+        and meaningful moments.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#philosophy">Our Philosophy</a>
+      <a href="#collection">Collection</a>
+      <a href="#menu">Full Menu</a>
+      <a href="#craft">Our Craft</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="#visit">Visit Us</a>
+      <a href="#visit">Reservations</a>
+      <a href="#visit">Contact</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://pinterest.com/" target="_blank" rel="noopener">Pinterest ↗</a>
+      <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp ↗</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 VELVET NOIR. ALL RIGHTS RESERVED.</span>
+    <span>CRAFTED WITH INTENTION.</span>
+  </div>
+</footer>
+
+<script>
+// PRELOADER
+window.addEventListener("load",()=>{
+  setTimeout(()=>{
+    document.getElementById("preloader").classList.add("hide");
+  },900);
+});
+
+// NAVIGATION SCROLL
+const navbar=document.getElementById("navbar");
+
+window.addEventListener("scroll",()=>{
+  navbar.classList.toggle("scrolled",window.scrollY>50);
+});
+
+// MOBILE NAVIGATION
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+
+menuToggle.addEventListener("click",()=>{
+  navLinks.classList.toggle("open");
+  menuToggle.textContent=navLinks.classList.contains("open")?"×":"☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    navLinks.classList.remove("open");
+    menuToggle.textContent="☰";
+  });
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+  observer.observe(el);
+});
+
+// MENU CATEGORY FILTER
+const menuFilters=document.querySelectorAll(".menu-filter");
+const menuEntries=document.querySelectorAll(".menu-entry");
+
+menuFilters.forEach(button=>{
+  button.addEventListener("click",()=>{
+    menuFilters.forEach(item=>item.classList.remove("active"));
+    button.classList.add("active");
+
+    const category=button.dataset.filter;
+
+    menuEntries.forEach(entry=>{
+      const match=category==="all" || entry.dataset.category===category;
+      entry.hidden=!match;
+
+      if(match){
+        entry.style.animation="none";
+        void entry.offsetWidth;
+        entry.style.animation="menuAppear .45s ease both";
+      }
+    });
+  });
+});
+
+// CUSTOM CURSOR
+const cursor=document.getElementById("cursor");
+const ring=document.getElementById("cursorRing");
+
+if(window.matchMedia("(pointer:fine)").matches){
+  let mouseX=0,mouseY=0,ringX=0,ringY=0;
+
+  window.addEventListener("mousemove",e=>{
+    mouseX=e.clientX;
+    mouseY=e.clientY;
+    cursor.style.left=mouseX+"px";
+    cursor.style.top=mouseY+"px";
+  });
+
+  function animateCursor(){
+    ringX+=(mouseX-ringX)*.13;
+    ringY+=(mouseY-ringY)*.13;
+    ring.style.left=ringX+"px";
+    ring.style.top=ringY+"px";
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.querySelectorAll("a,button,.product-card").forEach(el=>{
+    el.addEventListener("mouseenter",()=>{
+      ring.style.width="60px";
+      ring.style.height="60px";
+    });
+    el.addEventListener("mouseleave",()=>{
+      ring.style.width="38px";
+      ring.style.height="38px";
+    });
+  });
+}
+
+// HERO PARALLAX
+const heroImage=document.querySelector(".hero-image img");
+
+window.addEventListener("scroll",()=>{
+  if(window.scrollY<900){
+    heroImage.style.transform=
+      `translateY(${window.scrollY*.12}px) scale(1.05)`;
+  }
+});
+
+// SMOOTH NAVIGATION
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+  anchor.addEventListener("click",function(e){
+    const target=document.querySelector(this.getAttribute("href"));
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  });
+});
+</script>
+
+</body>
+</html>

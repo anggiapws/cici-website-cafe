@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blue Haven Café — A Taste of Serenity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#102c4e;
+  --blue:#245b91;
+  --sky:#dceaf6;
+  --ice:#f1f7fc;
+  --white:#fff;
+  --text:#18324c;
+  --muted:#718398;
+  --line:#e4edf5;
+  --gold:#c8ad78;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:#fff;color:var(--text);
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+img{width:100%;display:block;object-fit:cover}
+.container{width:min(1180px,90%);margin:auto}
+.serif{font-family:'Playfair Display',serif}
+.eyebrow{
+  color:var(--blue);font-size:11px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:10px;padding:14px 24px;border-radius:4px;
+  border:1px solid var(--navy);background:var(--navy);
+  color:white;font-size:12px;font-weight:700;
+  letter-spacing:1px;transition:.3s;
+}
+.btn:hover{background:var(--blue);transform:translateY(-3px)}
+.btn-outline{background:transparent;color:var(--navy)}
+.btn-outline:hover{color:white}
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(220,234,246,.8);
+}
+.nav{
+  height:82px;display:flex;align-items:center;
+  justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+  width:39px;height:39px;border:1px solid var(--blue);
+  display:grid;place-items:center;color:var(--blue);
+  font-family:'Playfair Display';font-size:21px;
+}
+.brand-name{font-family:'Playfair Display';font-size:20px;letter-spacing:1px}
+.brand-sub{font-size:8px;letter-spacing:3px;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:11px;color:#52677d;transition:.2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:15px}
+.cart-button{
+  border:1px solid var(--line);background:white;
+  padding:10px 13px;color:var(--navy);border-radius:3px;
+}
+.cart-count{font-size:10px;background:var(--navy);color:white;padding:3px 6px;border-radius:20px}
+.menu-toggle{display:none;border:0;background:none;font-size:25px;color:var(--navy)}
+.hero{
+  min-height:730px;padding:150px 0 90px;
+  display:flex;align-items:center;
+  background:linear-gradient(115deg,#f4f9fd 0%,#fff 55%,#e6f1fa 100%);
+  position:relative;overflow:hidden;
+}
+.hero:before{
+  content:"";position:absolute;width:500px;height:500px;
+  border:1px solid #d8e8f5;border-radius:50%;
+  right:-130px;top:90px;
+}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:65px;position:relative;z-index:1}
+.hero-copy{animation:rise .9s ease both}
+.hero h1{
+  font-family:'Playfair Display';font-size:clamp(52px,6.5vw,82px);
+  line-height:1.05;font-weight:500;color:var(--navy);
+  margin:20px 0;
+}
+.hero h1 em{color:#5e8bb6;font-weight:400}
+.hero-copy p{max-width:430px;line-height:1.9;color:var(--muted);font-size:14px;margin-bottom:30px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{display:flex;align-items:center;gap:13px;margin-top:45px;color:var(--muted);font-size:11px}
+.note-line{width:45px;height:1px;background:var(--gold)}
+.hero-visual{height:500px;position:relative;animation:rise 1.1s ease both}
+.hero-photo{
+  width:85%;height:100%;margin-left:auto;
+  border-radius:180px 180px 5px 5px;overflow:hidden;
+  box-shadow:0 25px 70px rgba(20,55,90,.15);
+}
+.hero-photo img{height:100%;transition:transform 1s}
+.hero-photo:hover img{transform:scale(1.05)}
+.floating-card{
+  position:absolute;bottom:35px;left:0;background:white;
+  padding:20px 23px;box-shadow:0 12px 35px #193c5c20;
+  max-width:190px;
+}
+.floating-card strong{font-family:'Playfair Display';font-size:21px;color:var(--navy)}
+.floating-card span{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+.hero-number{
+  position:absolute;right:-5px;top:35px;
+  writing-mode:vertical-rl;letter-spacing:4px;
+  color:#8aa6bf;font-size:10px;
+}
+section{padding:110px 0}
+.section-head{text-align:center;max-width:620px;margin:0 auto 55px}
+.section-head h2{
+  font-family:'Playfair Display';font-size:clamp(36px,4vw,52px);
+  font-weight:500;color:var(--navy);margin:13px 0;
+}
+.section-head p{font-size:13px;color:var(--muted);line-height:1.9}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.story-image{height:470px;position:relative}
+.story-image img{height:100%;border-radius:3px}
+.story-image:after{
+  content:"";position:absolute;left:-17px;bottom:-17px;
+  width:55%;height:55%;border:1px solid var(--gold);z-index:-1;
+}
+.story-copy h2{font:500 46px/1.15 'Playfair Display';color:var(--navy);margin:17px 0}
+.story-copy p{font-size:13px;line-height:2;color:var(--muted);margin-bottom:20px}
+.story-signature{font:italic 22px 'Playfair Display';color:var(--blue);margin-top:25px}
+.values{background:var(--ice)}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.value-card{padding:35px 28px;background:white;border:1px solid var(--line);transition:.3s}
+.value-card:hover{transform:translateY(-7px);box-shadow:0 20px 40px #173b5b10}
+.value-icon{font-size:27px;color:var(--blue);margin-bottom:25px}
+.value-card h3{font:500 24px 'Playfair Display';color:var(--navy);margin-bottom:12px}
+.value-card p{font-size:12px;line-height:1.9;color:var(--muted)}
+.menu-section{background:white}
+.menu-filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.filter{
+  background:white;border:1px solid var(--line);padding:10px 19px;
+  color:var(--muted);font-size:11px;transition:.3s;
+}
+.filter.active,.filter:hover{background:var(--navy);border-color:var(--navy);color:white}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.menu-card{border:1px solid var(--line);background:white;transition:.35s;overflow:hidden}
+.menu-card:hover{transform:translateY(-7px);box-shadow:0 18px 40px #183b5a12}
+.menu-img{height:230px;position:relative;overflow:hidden}
+.menu-img img{height:100%;transition:.6s}
+.menu-card:hover .menu-img img{transform:scale(1.07)}
+.menu-tag{
+  position:absolute;top:14px;left:14px;background:white;
+  color:var(--blue);padding:7px 11px;font-size:9px;
+  letter-spacing:1px;text-transform:uppercase;
+}
+.menu-info{padding:21px}
+.menu-info h3{font:500 23px 'Playfair Display';color:var(--navy)}
+.menu-info p{font-size:11px;color:var(--muted);line-height:1.8;margin:9px 0 18px;min-height:40px}
+.menu-bottom{display:flex;align-items:center;justify-content:space-between}
+.price{font-size:15px;font-weight:700;color:var(--blue)}
+.add-btn{
+  width:35px;height:35px;border:1px solid var(--blue);
+  background:white;color:var(--blue);font-size:19px;transition:.2s;
+}
+.add-btn:hover{background:var(--navy);color:white}
+.special{background:var(--navy);color:white;overflow:hidden}
+.special-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.special .eyebrow{color:#b7d3ed}
+.special h2{font:500 clamp(40px,5vw,58px)/1.1 'Playfair Display';margin:17px 0}
+.special p{font-size:13px;line-height:2;color:#c0d0df;margin-bottom:25px;max-width:440px}
+.special-image{height:430px;position:relative}
+.special-image img{height:100%;border-radius:3px}
+.special .btn{background:white;color:var(--navy);border-color:white}
+.special .btn:hover{background:#dceaf6}
+.special-price{font:500 27px 'Playfair Display';color:#e0c997;margin-bottom:25px}
+.gallery-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:220px 220px;gap:15px}
+.gallery-grid img{height:100%;border-radius:3px}
+.gallery-grid img:first-child{grid-row:span 2}
+.reservation{background:var(--ice)}
+.reservation-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:center}
+.reservation-copy h2{font:500 48px 'Playfair Display';color:var(--navy);margin:15px 0}
+.reservation-copy p{font-size:13px;line-height:2;color:var(--muted)}
+.reservation-form{background:white;padding:38px;box-shadow:0 15px 50px #183b5b0c}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:span 2}
+.field label{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.field input,.field select,.field textarea{
+  padding:13px;border:1px solid var(--line);outline:none;
+  font:12px 'DM Sans';color:var(--text);background:#fff;width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+.reservation-form button{width:100%;margin-top:22px}
+.testimonial{background:white}
+.quote-card{max-width:780px;margin:auto;text-align:center}
+.quote-mark{font:80px 'Playfair Display';color:#c4d8e9;height:65px}
+.quote-card blockquote{font:italic 27px/1.6 'Playfair Display';color:var(--navy)}
+.quote-author{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:25px}
+footer{background:#0b2139;color:white;padding:70px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:50px}
+.footer-brand{font:25px 'Playfair Display';margin-bottom:15px}
+footer p,footer a{font-size:11px;line-height:2;color:#a9bacb}
+footer h4{font:19px 'Playfair Display';margin-bottom:18px}
+footer a{display:block;transition:.2s}
+footer a:hover{color:white}
+.footer-bottom{border-top:1px solid #ffffff20;padding-top:20px;display:flex;justify-content:space-between;font-size:10px;color:#8ca0b4}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.cart-panel{
+  position:fixed;right:-430px;top:0;width:min(420px,100%);
+  height:100vh;background:white;z-index:100;
+  box-shadow:-20px 0 50px #102c4e20;
+  padding:28px;transition:.4s;display:flex;flex-direction:column;
+}
+.cart-panel.open{right:0}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.cart-head h3{font:26px 'Playfair Display';color:var(--navy)}
+.close-cart{border:0;background:none;font-size:25px;color:var(--navy)}
+.cart-items{flex:1;overflow:auto;padding:15px 0}
+.cart-row{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid var(--line);font-size:12px}
+.cart-row small{display:block;color:var(--muted);margin-top:5px}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{border:1px solid var(--line);background:white;padding:4px 8px}
+.cart-total{padding-top:20px;border-top:1px solid var(--line)}
+.total-line{display:flex;justify-content:space-between;font-weight:700;margin-bottom:17px}
+.cart-overlay{position:fixed;inset:0;background:#071c32a0;z-index:90;display:none}
+.cart-overlay.show{display:block}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);
+  background:var(--navy);color:white;padding:14px 22px;
+  font-size:12px;z-index:150;transition:.35s;
+}
+.toast.show{transform:translate(-50%,0)}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){
+ .nav-links{gap:15px}.hero-grid{gap:30px}.hero-visual{height:420px}
+ .story-grid,.special-grid{gap:40px}.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+ .nav{height:70px}.menu-toggle{display:block}
+ .nav-links{
+  display:none;position:absolute;top:70px;left:0;width:100%;
+  padding:25px 5%;background:white;flex-direction:column;
+  align-items:flex-start;border-bottom:1px solid var(--line)
+ }
+ .nav-links.open{display:flex}
+ .nav-actions .btn{display:none}
+ .hero{padding:120px 0 65px;min-height:auto}
+ .hero-grid,.story-grid,.special-grid,.reservation-grid{grid-template-columns:1fr}
+ .hero-visual{height:390px;margin-top:20px}
+ .hero-number{right:0}
+ section{padding:75px 0}
+ .story-image{height:350px}
+ .story-copy h2,.reservation-copy h2{font-size:39px}
+ .value-grid,.menu-grid{grid-template-columns:1fr 1fr;gap:13px}
+ .menu-img{height:160px}.menu-info{padding:14px}
+ .menu-info h3{font-size:19px}.menu-info p{font-size:10px;min-height:55px}
+ .special-image{height:330px;grid-row:1}
+ .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}
+ .gallery-grid img:first-child{grid-row:auto;grid-column:span 2}
+ .reservation-form{padding:22px}
+ .footer-grid{gap:25px}
+}
+@media(max-width:430px){
+ .value-grid,.menu-grid{grid-template-columns:1fr}
+ .menu-img{height:220px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .footer-bottom{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#" class="brand">
+   <div class="brand-mark">B</div>
+   <div><div class="brand-name">BLUE HAVEN</div><div class="brand-sub">CAFÉ & PATISSERIE</div></div>
+  </a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a><a href="#story">Our Story</a>
+   <a href="#menu">The Menu</a><a href="#gallery">Gallery</a>
+   <a href="#reservation">Reservation</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="cart-button" onclick="openCart()">Bag <span class="cart-count" id="cartCount">0</span></button>
+   <a class="btn" href="#reservation">BOOK A TABLE ↗</a>
+   <button class="menu-toggle" onclick="toggleNav()">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="hero-copy">
+   <div class="eyebrow">A little escape in every cup</div>
+   <h1>Where blue skies meet <em>good taste.</em></h1>
+   <p>A quiet corner, a beautiful cup, and moments worth slowing down for. Discover a new kind of café experience at Blue Haven.</p>
+   <div class="hero-buttons">
+    <a class="btn" href="#menu">EXPLORE OUR MENU ↗</a>
+    <a class="btn btn-outline" href="#story">OUR STORY</a>
+   </div>
+   <div class="hero-note"><span class="note-line"></span> GOOD COFFEE. SLOW MOMENTS. BEAUTIFUL DAYS.</div>
+  </div>
+  <div class="hero-visual">
+   <div class="hero-photo"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000" alt="Elegant cafe interior"></div>
+   <div class="floating-card"><strong>Made with care.</strong><span>Fresh ingredients, thoughtful details, unforgettable taste.</span></div>
+   <div class="hero-number">EST. 2024 — EVERYDAY MOMENTS</div>
+  </div>
+ </div>
+</section>
+
+<section id="story">
+ <div class="container story-grid">
+  <div class="story-image reveal"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000" alt="Coffee preparation"></div>
+  <div class="story-copy reveal">
+   <div class="eyebrow">More than a café</div>
+   <h2 class="serif">A place to pause, connect & savour.</h2>
+   <p>Blue Haven was created for people who appreciate the little things. The aroma of freshly brewed coffee, a warm pastry, and a welcoming atmosphere.</p>
+   <p>We believe that a great café experience is not only about what is on your plate. It is about how you feel when you are here.</p>
+   <div class="story-signature">A moment of calm, every day.</div>
+  </div>
+ </div>
+</section>
+
+<section class="values">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="eyebrow">The Blue Haven feeling</div>
+   <h2>Thoughtfully made.</h2>
+   <p>Every detail has a purpose. Every flavour has a story.</p>
+  </div>
+  <div class="value-grid">
+   <div class="value-card reveal"><div class="value-icon">✧</div><h3>Quality First</h3><p>Carefully selected ingredients and coffee beans, prepared fresh for every order.</p></div>
+   <div class="value-card reveal"><div class="value-icon">☼</div><h3>Warm Moments</h3><p>A relaxed atmosphere designed for conversations, creativity, and meaningful breaks.</p></div>
+   <div class="value-card reveal"><div class="value-icon">❋</div><h3>Made with Love</h3><p>Thoughtful recipes, beautiful presentation, and a little extra care in every serving.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="menu-section" id="menu">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="eyebrow">A taste of Blue Haven</div>
+   <h2>Our little favourites.</h2>
+   <p>From signature drinks to freshly baked delights, find something to fall in love with.</p>
+  </div>
+  <div class="menu-filters">
+   <button class="filter active" data-filter="all">All Favourites</button>
+   <button class="filter" data-filter="coffee">Coffee</button>
+   <button class="filter" data-filter="noncoffee">Non-Coffee</button>
+   <button class="filter" data-filter="food">Food & Pastry</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+ </div>
+</section>
+
+<section class="special">
+ <div class="container special-grid">
+  <div class="reveal">
+   <div class="eyebrow">The signature collection</div>
+   <h2>A little blue.<br>A lot of magic.</h2>
+   <p>Meet our signature Blueberry Cloud Latte. Smooth espresso, delicate blueberry notes, and a silky cloud of milk. A beautiful moment in every sip.</p>
+   <div class="special-price">$6.50</div>
+   <a class="btn" href="#menu">DISCOVER THE MENU ↗</a>
+  </div>
+  <div class="special-image reveal"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=1000" alt="Signature coffee"></div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="eyebrow">A glimpse inside</div>
+   <h2>Little moments, beautifully captured.</h2>
+   <p>Take a look around our world.</p>
+  </div>
+  <div class="gallery-grid reveal">
+   <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900" alt="Cafe interior">
+   <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600" alt="Cafe corner">
+   <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=600" alt="Cafe table">
+   <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600" alt="Coffee">
+   <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600" alt="Coffee cup">
+  </div>
+ </div>
+</section>
+
+<section class="reservation" id="reservation">
+ <div class="container reservation-grid">
+  <div class="reservation-copy reveal">
+   <div class="eyebrow">Your table is waiting</div>
+   <h2>Let's make it a lovely day.</h2>
+   <p>Planning a coffee date, a quiet afternoon, or a little celebration? Reserve your favourite spot with us.</p>
+   <p style="margin-top:20px">MON – SUN · 08:00 AM – 10:00 PM</p>
+  </div>
+  <form class="reservation-form reveal" id="reservationForm">
+   <div class="form-grid">
+    <div class="field"><label>Your Name</label><input id="guestName" required placeholder="Full name"></div>
+    <div class="field"><label>Phone Number</label><input id="guestPhone" required placeholder="+1 000 000 0000"></div>
+    <div class="field"><label>Date</label><input id="guestDate" type="date" required></div>
+    <div class="field"><label>Time</label><select id="guestTime"><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>01:00 PM</option><option>02:00 PM</option><option>03:00 PM</option><option>04:00 PM</option><option>05:00 PM</option><option>06:00 PM</option><option>07:00 PM</option></select></div>
+    <div class="field full"><label>Number of Guests</label><select id="guestCount"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6 Guests</option></select></div>
+    <div class="field full"><label>Special Request</label><textarea id="guestNote" rows="3" placeholder="Anything we should know?"></textarea></div>
+   </div>
+   <button class="btn" type="submit">REQUEST A RESERVATION ↗</button>
+  </form>
+ </div>
+</section>
+
+<section class="testimonial">
+ <div class="container quote-card reveal">
+  <div class="eyebrow">Kind words</div>
+  <div class="quote-mark">“</div>
+  <blockquote>Beautiful coffee, a lovely atmosphere, and the kind of place that makes you want to stay just a little longer.</blockquote>
+  <div class="quote-author">A NOTE FROM OUR GUESTS</div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">BLUE HAVEN</div><p>A little escape in every cup.<br>Come for the coffee, stay for the moments.</p></div>
+   <div><h4>Explore</h4><a href="#story">Our Story</a><a href="#menu">The Menu</a><a href="#gallery">Gallery</a></div>
+   <div><h4>Visit Us</h4><p>123 Ocean Avenue<br>Your City, Your Country</p><p>hello@bluehavencafe.com</p></div>
+   <div><h4>Opening Hours</h4><p>Monday – Sunday<br>08:00 AM – 10:00 PM</p><a href="#reservation">Make a reservation ↗</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 BLUE HAVEN CAFÉ. ALL RIGHTS RESERVED.</span><span>MADE FOR SLOWER, LOVELIER DAYS.</span></div>
+ </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+ <div class="cart-head"><h3>Your Bag</h3><button class="close-cart" onclick="closeCart()">×</button></div>
+ <div class="cart-items" id="cartItems"></div>
+ <div class="cart-total"><div class="total-line"><span>Total</span><span id="cartTotal">$0.00</span></div><button class="btn" style="width:100%" onclick="checkout()">ORDER VIA WHATSAPP ↗</button></div>
+</aside>
+<div class="toast" id="toast">Added to your bag</div>
+
+<script>
+const WHATSAPP_NUMBER = "6281234567890"; // Ganti dengan nomor WhatsApp cafe
+const products = [
+ {id:1,name:"Blueberry Cloud Latte",cat:"coffee",price:6.5,desc:"Espresso, blueberry, and a silky milk cloud.",tag:"Signature",img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700"},
+ {id:2,name:"Sea Salt Caramel",cat:"coffee",price:5.8,desc:"Rich espresso with delicate salted caramel.",tag:"Favourite",img:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=700"},
+ {id:3,name:"Iced Vanilla Latte",cat:"coffee",price:5.2,desc:"A smooth and refreshing classic.",tag:"Classic",img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700"},
+ {id:4,name:"Ocean Matcha",cat:"noncoffee",price:6.2,desc:"Japanese matcha with creamy milk.",tag:"Fresh",img:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=700"},
+ {id:5,name:"Blueberry Fizz",cat:"noncoffee",price:5.5,desc:"Sparkling blueberry with a citrus twist.",tag:"Refreshing",img:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=700"},
+ {id:6,name:"Peach Iced Tea",cat:"noncoffee",price:4.8,desc:"Lightly brewed tea with sweet peach.",tag:"Chilled",img:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700"},
+ {id:7,name:"Blueberry Cheesecake",cat:"food",price:7.2,desc:"Creamy cheesecake with fresh berries.",tag:"Bestseller",img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=700"},
+ {id:8,name:"Butter Croissant",cat:"food",price:4.2,desc:"Golden, flaky, freshly baked pastry.",tag:"Freshly baked",img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700"},
+ {id:9,name:"French Toast",cat:"food",price:8.5,desc:"Soft brioche, seasonal fruits, and maple.",tag:"Brunch",img:"https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=700"}
+];
+let cart=[];
+function renderMenu(filter="all"){
+ const grid=document.getElementById("menuGrid");
+ const list=products.filter(p=>filter==="all"||p.cat===filter);
+ grid.innerHTML=list.map(p=>`
+ <article class="menu-card reveal visible">
+  <div class="menu-img"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="menu-tag">${p.tag}</span></div>
+  <div class="menu-info"><h3>${p.name}</h3><p>${p.desc}</p>
+   <div class="menu-bottom"><span class="price">$${p.price.toFixed(2)}</span>
+   <button class="add-btn" onclick="addToCart(${p.id})" aria-label="Add ${p.name}">+</button></div>
+  </div>
+ </article>`).join("");
+}
+document.querySelectorAll(".filter").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");renderMenu(btn.dataset.filter);
+ });
+});
+function addToCart(id){
+ const p=products.find(x=>x.id===id),item=cart.find(x=>x.id===id);
+ if(item)item.qty++;else cart.push({...p,qty:1});
+ updateCart();showToast(p.name+" added to your bag");
+}
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("cartTotal").textContent="$"+cart.reduce((s,x)=>s+x.price*x.qty,0).toFixed(2);
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`
+ <div class="cart-row"><div><strong>${x.name}</strong><small>$${x.price.toFixed(2)} each</small></div>
+ <div class="qty"><button onclick="changeQty(${x.id},-1)">−</button>${x.qty}<button onclick="changeQty(${x.id},1)">+</button></div></div>`).join(""):"<p style='color:#718398;font-size:13px;padding:20px 0'>Your bag is waiting for something lovely.</p>";
+}
+function changeQty(id,delta){
+ const item=cart.find(x=>x.id===id);if(!item)return;
+ item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ updateCart();
+}
+function openCart(){document.getElementById("cartPanel").classList.add("open");document.getElementById("cartOverlay").classList.add("show")}
+function closeCart(){document.getElementById("cartPanel").classList.remove("open");document.getElementById("cartOverlay").classList.remove("show")}
+function checkout(){
+ if(!cart.length){showToast("Your bag is empty");return}
+ const lines=cart.map(x=>`${x.name} x ${x.qty} — $${(x.price*x.qty).toFixed(2)}`).join("\n");
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const message=`Hello Blue Haven! I would like to place an order:\n\n${lines}\n\nTotal: $${total.toFixed(2)}\n\nPlease confirm my order.`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank");
+}
+function showToast(msg){
+ const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),2200);
+}
+function toggleNav(){document.getElementById("navLinks").classList.toggle("open")}
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open")));
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}});
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+document.getElementById("reservationForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const data={
+ name:document.getElementById("guestName").value,
+ phone:document.getElementById("guestPhone").value,
+ date:document.getElementById("guestDate").value,
+ time:document.getElementById("guestTime").value,
+ guests:document.getElementById("guestCount").value,
+ note:document.getElementById("guestNote").value
+ };
+ const msg=`Hello Blue Haven! I would like to request a reservation.\nName: ${data.name}\nPhone: ${data.phone}\nDate: ${data.date}\nTime: ${data.time}\nGuests: ${data.guests}\nSpecial request: ${data.note||"None"}`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+});
+const dateInput=document.getElementById("guestDate");
+const today=new Date();
+dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().split("T")[0];
+renderMenu();updateCart();
+</script>
+</body>
+</html>
